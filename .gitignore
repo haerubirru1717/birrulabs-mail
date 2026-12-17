@@ -1,0 +1,21 @@
+# Environment & Secrets (NEVER commit)
+app.env
+.env
+.env.*
+!.env.example
+!app.env.example
+
+# Persistent Database & Runtime Data
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*.orig
+.DS_Store
+Thumbs.db

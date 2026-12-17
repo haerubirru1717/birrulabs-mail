@@ -1,0 +1,19 @@
+services:
+  outlookemail:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: birrulabs-mail:local
+    container_name: outlookemail
+    restart: unless-stopped
+    env_file:
+      - ./app.env
+    environment:
+      TZ: Asia/Jakarta
+      APP_TIMEZONE: Asia/Jakarta
+      GUNICORN_THREADS: "16"
+      SESSION_COOKIE_SECURE: "true"
+    ports:
+      - "127.0.0.1:5001:5000"
+    volumes:
+      - ./data:/app/data

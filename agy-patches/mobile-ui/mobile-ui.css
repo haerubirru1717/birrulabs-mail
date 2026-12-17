@@ -1,0 +1,3743 @@
+/* ==========================================================================
+   Birrulabs Mail — Universal Adaptive Apple Liquid Glass Design System
+   Phone (<= 768px) · Tablet (769px–1120px) · Widescreen Desktop (> 1120px)
+   Covers /login, / (Main Workspace + Modals + Subpages), and /share/<token>
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Universal Apple HIG / Liquid Glass Tokens (Daylight & Midnight)
+   -------------------------------------------------------------------------- */
+:root {
+  --ios-tint: #007AFF;
+  --ios-tint-soft: rgba(0, 122, 255, 0.13);
+  --ios-success: #34C759;
+  --ios-destructive: #FF3B30;
+  --ios-destructive-soft: rgba(255, 59, 48, 0.12);
+  --ios-label: #111318;
+  --ios-label-2: rgba(24, 26, 34, 0.70);
+  --ios-label-3: rgba(24, 26, 34, 0.52);
+  --ios-sep: rgba(60, 60, 67, 0.14);
+
+  --ios-canvas:
+    radial-gradient(120% 65% at 10% 3%, rgba(0, 122, 255, 0.20) 0%, rgba(0, 122, 255, 0) 58%),
+    radial-gradient(100% 60% at 92% 14%, rgba(88, 86, 214, 0.17) 0%, rgba(88, 86, 214, 0) 55%),
+    radial-gradient(110% 70% at 50% 96%, rgba(50, 173, 230, 0.14) 0%, rgba(50, 173, 230, 0) 62%),
+    linear-gradient(180deg, #eaf0fa 0%, #e5ecf7 50%, #ebf0f9 100%);
+  --ios-canvas-solid: #eaf0fa;
+
+  --glass-platter: rgba(255, 255, 255, 0.76);
+  --glass-platter-active: rgba(0, 122, 255, 0.10);
+  --glass-platter-border: rgba(255, 255, 255, 0.82);
+  --glass-platter-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.75),
+    0 10px 26px rgba(15, 23, 42, 0.05),
+    0 1px 3px rgba(15, 23, 42, 0.04);
+
+  --glass-chrome: rgba(255, 255, 255, 0.76);
+  --glass-chrome-border: rgba(255, 255, 255, 0.88);
+  --glass-chrome-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.45),
+    0 12px 32px rgba(15, 23, 42, 0.11),
+    0 2px 8px rgba(15, 23, 42, 0.05);
+
+  --glass-field: rgba(118, 118, 128, 0.12);
+  --glass-seg-pill: rgba(255, 255, 255, 0.95);
+  --glass-seg-shadow: 0 2px 7px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  --glass-sheet: rgba(246, 249, 254, 0.91);
+  --glass-scrim: rgba(10, 15, 28, 0.38);
+  --reader-paper: rgba(255, 255, 255, 0.92);
+
+  /* Bridge legacy --skin-* & email-share --bg-* variables to Liquid Glass */
+  --skin-app-bg: #eaf0fa !important;
+  --skin-surface: rgba(255, 255, 255, 0.82) !important;
+  --skin-surface-muted: rgba(245, 248, 254, 0.70) !important;
+  --skin-surface-soft: rgba(118, 118, 128, 0.09) !important;
+  --skin-surface-hover: rgba(0, 122, 255, 0.08) !important;
+  --skin-border: rgba(60, 60, 67, 0.13) !important;
+  --skin-border-strong: rgba(60, 60, 67, 0.22) !important;
+  --skin-text: #111318 !important;
+  --skin-text-muted: rgba(24, 26, 34, 0.70) !important;
+  --skin-text-soft: rgba(24, 26, 34, 0.56) !important;
+  --skin-primary: #007AFF !important;
+  --skin-primary-hover: #0066DB !important;
+  --skin-primary-text: #FFFFFF !important;
+  --skin-accent: #007AFF !important;
+  --skin-accent-soft: rgba(0, 122, 255, 0.13) !important;
+  --skin-accent-border: rgba(0, 122, 255, 0.28) !important;
+  --skin-danger: #FF3B30 !important;
+  --skin-shadow: rgba(15, 23, 42, 0.07) !important;
+  --skin-overlay: rgba(10, 15, 28, 0.38) !important;
+}
+
+html[data-agy-theme="dark"],
+html[data-theme="dark"] {
+  --ios-tint: #0A84FF;
+  --ios-tint-soft: rgba(10, 132, 255, 0.20);
+  --ios-success: #30D158;
+  --ios-destructive: #FF453A;
+  --ios-destructive-soft: rgba(255, 69, 58, 0.18);
+  --ios-label: #F5F7FA;
+  --ios-label-2: rgba(235, 235, 245, 0.72);
+  --ios-label-3: rgba(235, 235, 245, 0.52);
+  --ios-sep: rgba(255, 255, 255, 0.11);
+
+  --ios-canvas:
+    radial-gradient(115% 65% at 15% 6%, rgba(10, 132, 255, 0.25) 0%, rgba(10, 132, 255, 0) 58%),
+    radial-gradient(95% 60% at 88% 16%, rgba(94, 92, 230, 0.22) 0%, rgba(94, 92, 230, 0) 56%),
+    radial-gradient(110% 70% at 50% 98%, rgba(50, 173, 230, 0.14) 0%, rgba(50, 173, 230, 0) 60%),
+    linear-gradient(180deg, #060a14 0%, #0b1120 52%, #070b14 100%);
+  --ios-canvas-solid: #070b14;
+
+  --glass-platter: rgba(26, 31, 44, 0.68);
+  --glass-platter-active: rgba(10, 132, 255, 0.19);
+  --glass-platter-border: rgba(255, 255, 255, 0.12);
+  --glass-platter-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.08),
+    0 12px 28px rgba(0, 0, 0, 0.40);
+
+  --glass-chrome: rgba(24, 29, 42, 0.78);
+  --glass-chrome-border: rgba(255, 255, 255, 0.18);
+  --glass-chrome-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.20),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.06),
+    0 16px 38px rgba(0, 0, 0, 0.58);
+
+  --glass-field: rgba(118, 118, 128, 0.28);
+  --glass-seg-pill: rgba(255, 255, 255, 0.18);
+  --glass-seg-shadow: 0 2px 8px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  --glass-sheet: rgba(19, 24, 35, 0.91);
+  --glass-scrim: rgba(0, 0, 0, 0.62);
+  --reader-paper: rgba(22, 27, 38, 0.88);
+
+  --skin-app-bg: #070b14 !important;
+  --skin-surface: rgba(26, 31, 44, 0.82) !important;
+  --skin-surface-muted: rgba(18, 22, 33, 0.78) !important;
+  --skin-surface-soft: rgba(255, 255, 255, 0.07) !important;
+  --skin-surface-hover: rgba(10, 132, 255, 0.15) !important;
+  --skin-border: rgba(255, 255, 255, 0.11) !important;
+  --skin-border-strong: rgba(255, 255, 255, 0.20) !important;
+  --skin-text: #F5F7FA !important;
+  --skin-text-muted: rgba(235, 235, 245, 0.72) !important;
+  --skin-text-soft: rgba(235, 235, 245, 0.54) !important;
+  --skin-primary: #0A84FF !important;
+  --skin-primary-hover: #2E96FF !important;
+  --skin-primary-text: #FFFFFF !important;
+  --skin-accent: #0A84FF !important;
+  --skin-accent-soft: rgba(10, 132, 255, 0.20) !important;
+  --skin-accent-border: rgba(10, 132, 255, 0.35) !important;
+  --skin-danger: #FF453A !important;
+  --skin-shadow: rgba(0, 0, 0, 0.45) !important;
+  --skin-overlay: rgba(0, 0, 0, 0.62) !important;
+}
+
+/* Browser surfaces & upstream repository cleanup across ALL viewports */
+::selection {
+  background: var(--ios-tint-soft);
+  color: var(--ios-label);
+}
+
+html[data-agy-ready="1"] body {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 110ms ease-out;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif !important;
+  caret-color: var(--ios-tint);
+}
+
+select option {
+  background-color: var(--ios-canvas-solid);
+  color: var(--ios-label);
+}
+
+a[href*="github.com/assast/outlookEmail"],
+.github-link,
+#appVersion,
+#settingsSkinSection,
+[data-target="settingsSkinSection"] {
+  display: none !important;
+}
+
+/* Shared Brand & Liquid Glass Components (All Viewports) */
+.agy-brand-tile {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #2E9BFF 0%, #007AFF 52%, #0051D5 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.55),
+    0 6px 16px rgba(0, 122, 255, 0.30);
+  flex-shrink: 0;
+}
+
+.agy-brand-tile svg {
+  width: 19px !important;
+  height: 19px !important;
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+  filter: none !important;
+}
+
+.agy-empty-vec-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ios-tint-soft);
+  color: var(--ios-tint);
+  border: 0.5px solid var(--glass-chrome-border);
+}
+
+.agy-glass-platter {
+  background: var(--glass-platter);
+  border: 0.5px solid var(--glass-platter-border);
+  box-shadow: var(--glass-platter-shadow);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.agy-glass-chrome {
+  position: relative;
+  overflow: hidden;
+  border: 0.5px solid var(--glass-chrome-border);
+  box-shadow: var(--glass-chrome-shadow);
+}
+
+.agy-glass-chrome > .agy-glass-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--glass-chrome);
+  backdrop-filter: saturate(200%) blur(24px);
+  -webkit-backdrop-filter: saturate(200%) blur(24px);
+}
+
+.agy-glass-chrome > *:not(.agy-glass-fx) {
+  position: relative;
+  z-index: 1;
+}
+
+.agy-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--glass-chrome);
+  backdrop-filter: saturate(190%) blur(20px);
+  -webkit-backdrop-filter: saturate(190%) blur(20px);
+  border: 0.5px solid var(--glass-chrome-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 8px rgba(15, 23, 42, 0.06);
+  color: var(--ios-label);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.agy-pill-btn:active {
+  transform: scale(0.96);
+  opacity: 0.86;
+}
+
+.agy-icon-pill {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: var(--ios-tint);
+  flex-shrink: 0;
+}
+
+.agy-tint-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--ios-tint) !important;
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 122, 255, 0.26);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.agy-tint-btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+.agy-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.agy-seg-track {
+  display: grid;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--glass-field);
+}
+
+.agy-seg-btn {
+  height: 29px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ios-label-2) !important;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 140ms ease, box-shadow 140ms ease;
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agy-seg-btn.is-active {
+  background: var(--glass-seg-pill);
+  box-shadow: var(--glass-seg-shadow);
+  color: var(--ios-label) !important;
+  font-weight: 600;
+}
+
+html[data-agy-theme="dark"] .agy-seg-btn {
+  color: rgba(235, 235, 245, 0.72) !important;
+}
+
+html[data-agy-theme="dark"] .agy-seg-btn.is-active {
+  color: #F5F7FA !important;
+}
+
+.agy-sheet-panel h1,
+.agy-sheet-panel h2,
+.agy-sheet-panel h3,
+.agy-sheet-panel h4,
+.agy-ios-title {
+  color: var(--ios-label) !important;
+}
+
+.agy-ios-row {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  color: var(--ios-label);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+
+.agy-ios-row:hover {
+  background: var(--glass-platter-active);
+}
+
+.agy-ios-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 52px;
+  right: 0;
+  bottom: 0;
+  height: 0.5px;
+  background: var(--ios-sep);
+}
+
+.agy-row-icon {
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ios-tint-soft);
+  color: var(--ios-tint);
+  flex-shrink: 0;
+}
+
+.agy-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 0.5px solid transparent;
+  background: var(--glass-field);
+  color: var(--ios-label);
+  font-size: 15px;
+}
+
+.agy-input:focus {
+  outline: none;
+  border-color: var(--ios-tint);
+}
+
+.agy-quick-copy-pill {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 0.5px solid var(--glass-chrome-border);
+  background: var(--ios-tint-soft);
+  color: var(--ios-tint);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.agy-otp-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 25px;
+  padding: 0 10px;
+  margin-top: 6px;
+  width: fit-content;
+  border-radius: 999px;
+  border: none;
+  background: var(--ios-tint);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#accountList .account-item:has(.agy-quick-copy-pill) {
+  grid-template-columns: 18px minmax(0, 1fr) auto 34px !important;
+}
+
+.agy-cf-ttl-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--ios-tint-soft);
+  color: var(--ios-tint);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   1B. Temp Mail Developer API Manager & Unified Search — Universal Layout
+   -------------------------------------------------------------------------- */
+#agyApiKeysSheetPanel,
+#agyUnifiedSearchSheetPanel {
+  max-height: 88dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 11px !important;
+}
+
+.agy-unified-mail-card {
+  background: var(--glass-platter);
+  border: 0.5px solid var(--glass-platter-border);
+  box-shadow: var(--glass-platter-shadow);
+  border-radius: 16px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  min-width: 0;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.agy-unified-mail-card:hover {
+  border-color: var(--ios-tint);
+}
+
+.agy-unified-mail-card:active {
+  transform: scale(0.99);
+}
+
+.agy-api-scroll-body {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 1px 1px 6px;
+}
+
+.agy-api-pane {
+  display: none;
+}
+
+.agy-api-pane.is-active {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.agy-api-pane > * {
+  flex-shrink: 0 !important;
+}
+
+.agy-api-card {
+  background: var(--glass-platter);
+  border: 0.5px solid var(--glass-platter-border);
+  box-shadow: var(--glass-platter-shadow);
+  border-radius: 18px;
+  flex-shrink: 0 !important;
+}
+
+.agy-api-field-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ios-label-2);
+  margin: 0 0 5px 2px;
+}
+
+.agy-api-field {
+  width: 100%;
+  height: 44px !important;
+  min-height: 44px !important;
+  flex-shrink: 0 !important;
+  padding: 0 13px !important;
+  border-radius: 12px !important;
+  border: 0.5px solid var(--ios-sep) !important;
+  background: var(--glass-field) !important;
+  color: var(--ios-label) !important;
+  font-size: 14px !important;
+  box-sizing: border-box !important;
+}
+
+.agy-api-field:focus {
+  outline: none !important;
+  border-color: var(--ios-tint) !important;
+  box-shadow: 0 0 0 3px var(--ios-tint-soft) !important;
+}
+
+.agy-api-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .agy-api-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  input.agy-api-field:not([readonly]) {
+    font-size: 16px !important;
+  }
+}
+
+.agy-api-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.agy-api-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 0.5px solid var(--ios-sep);
+  background: var(--glass-field);
+  color: var(--ios-label-2);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.agy-api-chip.is-on {
+  background: var(--ios-tint-soft);
+  border-color: rgba(0, 122, 255, 0.36);
+  color: var(--ios-tint);
+  font-weight: 600;
+}
+
+.agy-api-key-item {
+  padding: 13px 14px;
+  border-radius: 16px;
+  border: 0.5px solid var(--glass-platter-border);
+  background: var(--glass-platter);
+  box-shadow: var(--glass-platter-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.agy-api-method {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 21px;
+  min-width: 44px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.agy-api-method--get {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.agy-api-method--post {
+  background: var(--ios-tint-soft);
+  color: var(--ios-tint);
+}
+
+.agy-api-method--del {
+  background: var(--ios-destructive-soft);
+  color: var(--ios-destructive);
+}
+
+.agy-api-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ios-label);
+  word-break: break-all;
+  line-height: 1.35;
+}
+
+/* Auto-Wait OTP Live Banner & Pulse Indicator */
+@keyframes agyPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.38); opacity: 0.45; }
+}
+
+.agy-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ios-tint);
+  box-shadow: 0 0 0 3px var(--ios-tint-soft);
+  animation: agyPulseDot 1.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+#agyAutoWaitBar {
+  margin: 8px 12px 4px;
+  padding: 9px 13px;
+  border-radius: 14px;
+  border: 0.5px solid rgba(0, 122, 255, 0.28);
+  background: var(--ios-tint-soft);
+  color: var(--ios-label);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+#agyAutoWaitBar.is-active {
+  display: flex;
+}
+
+/* --------------------------------------------------------------------------
+   2. Universal Login Portal (/login) — Phone, Tablet & Desktop
+   -------------------------------------------------------------------------- */
+body:has(.login-container) {
+  background: var(--ios-canvas) !important;
+  background-color: var(--ios-canvas-solid) !important;
+  background-attachment: fixed !important;
+  color: var(--ios-label) !important;
+  padding: 24px 16px !important;
+  min-height: 100dvh !important;
+  position: relative;
+}
+
+.agy-login-theme-pill {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 0.5px solid var(--glass-chrome-border);
+  background: var(--glass-chrome);
+  backdrop-filter: saturate(190%) blur(22px);
+  -webkit-backdrop-filter: saturate(190%) blur(22px);
+  box-shadow: var(--glass-platter-shadow);
+  color: var(--ios-tint);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-container {
+  background: var(--glass-platter) !important;
+  backdrop-filter: saturate(200%) blur(28px) !important;
+  -webkit-backdrop-filter: saturate(200%) blur(28px) !important;
+  border: 0.5px solid var(--glass-chrome-border) !important;
+  box-shadow: var(--glass-chrome-shadow) !important;
+  border-radius: 26px !important;
+  padding: clamp(28px, 4.5vw, 38px) clamp(22px, 4vw, 32px) !important;
+  width: 100% !important;
+  max-width: 408px !important;
+}
+
+.login-logo .agy-brand-tile {
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+}
+
+.login-logo .agy-brand-tile svg {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.login-title {
+  color: var(--ios-label) !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.022em !important;
+}
+
+.login-subtitle,
+.login-container .form-label {
+  color: var(--ios-label-2) !important;
+}
+
+.login-container .form-input {
+  background: var(--glass-field) !important;
+  border: 0.5px solid var(--ios-sep) !important;
+  border-radius: 14px !important;
+  color: var(--ios-label) !important;
+  font-size: 16px !important;
+  height: 46px !important;
+  padding: 0 14px !important;
+}
+
+.login-container .form-input:focus {
+  border-color: var(--ios-tint) !important;
+  box-shadow: 0 0 0 3px var(--ios-tint-soft) !important;
+  outline: none !important;
+}
+
+.agy-login-pw-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.agy-login-pw-wrap .form-input {
+  padding-right: 46px !important;
+}
+
+.agy-login-pw-eye {
+  position: absolute;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--ios-label-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.agy-login-pw-eye:hover {
+  color: var(--ios-tint);
+  background: var(--ios-tint-soft);
+}
+
+.login-container .error-message {
+  background: var(--ios-destructive-soft) !important;
+  color: var(--ios-destructive) !important;
+  border: 0.5px solid rgba(255, 59, 48, 0.26) !important;
+  border-radius: 14px !important;
+  font-weight: 500 !important;
+}
+
+.login-btn {
+  background: var(--ios-tint) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  height: 46px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 16px rgba(0, 122, 255, 0.28) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Universal Shared Mailbox Portal (/share/<token> & Access Code Gate)
+   -------------------------------------------------------------------------- */
+body[data-share-token] {
+  background: var(--ios-canvas) !important;
+  background-color: var(--ios-canvas-solid) !important;
+  color: var(--ios-label) !important;
+}
+
+body[data-share-token] .app-container {
+  padding: 10px 12px 12px !important;
+  gap: 10px !important;
+  height: 100dvh !important;
+}
+
+body[data-share-token] .app-header {
+  background: var(--glass-chrome) !important;
+  backdrop-filter: saturate(190%) blur(24px) !important;
+  -webkit-backdrop-filter: saturate(190%) blur(24px) !important;
+  border: 0.5px solid var(--glass-chrome-border) !important;
+  box-shadow: var(--glass-chrome-shadow) !important;
+  border-radius: 18px !important;
+  height: 58px !important;
+  padding: 0 16px !important;
+}
+
+body[data-share-token] .logo-container {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+body[data-share-token] .logo-text {
+  color: var(--ios-label) !important;
+  font-weight: 700 !important;
+}
+
+body[data-share-token] .share-badge {
+  background: var(--ios-tint-soft) !important;
+  color: var(--ios-tint) !important;
+  border-radius: 999px !important;
+}
+
+body[data-share-token] .app-body {
+  gap: 10px !important;
+  background: transparent !important;
+}
+
+body[data-share-token] .app-sidebar,
+body[data-share-token] .email-list-panel,
+body[data-share-token] .email-detail-panel {
+  background: var(--glass-platter) !important;
+  backdrop-filter: saturate(180%) blur(22px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
+  border: 0.5px solid var(--glass-platter-border) !important;
+  box-shadow: var(--glass-platter-shadow) !important;
+  border-radius: 20px !important;
+}
+
+body[data-share-token] .overlay-screen {
+  background: var(--ios-canvas) !important;
+}
+
+body[data-share-token] .error-card {
+  background: var(--glass-platter) !important;
+  backdrop-filter: saturate(200%) blur(28px) !important;
+  -webkit-backdrop-filter: saturate(200%) blur(28px) !important;
+  border: 0.5px solid var(--glass-chrome-border) !important;
+  box-shadow: var(--glass-chrome-shadow) !important;
+  border-radius: 26px !important;
+  color: var(--ios-label) !important;
+}
+
+body[data-share-token] #shareAccessCodeInput {
+  background: var(--glass-field) !important;
+  border: 0.5px solid var(--ios-sep) !important;
+  border-radius: 14px !important;
+  color: var(--ios-label) !important;
+  height: 46px !important;
+}
+
+body[data-share-token] #shareAccessCodeSubmit {
+  background: var(--ios-tint) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  height: 46px !important;
+  font-weight: 600 !important;
+}
+
+@media (max-width: 768px) {
+  body[data-share-token] .app-header {
+    height: auto !important;
+    min-height: 52px !important;
+    padding: 8px 12px !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+  }
+
+  body[data-share-token] .logo-container {
+    gap: 8px !important;
+  }
+
+  body[data-share-token] .logo-container .agy-brand-tile {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 9px !important;
+  }
+
+  body[data-share-token] .logo-text {
+    font-size: 14.5px !important;
+    white-space: nowrap !important;
+  }
+
+  body[data-share-token] .share-badge {
+    display: none !important;
+  }
+
+  body[data-share-token] .header-center {
+    flex: 1 1 120px !important;
+    min-width: 0 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+  }
+
+  body[data-share-token] .user-pill {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 4px 10px !important;
+  }
+
+  body[data-share-token] .user-email {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    max-width: 150px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3B. Precision Squircle Checkboxes & iOS/macOS Pill Toggle Switches
+   -------------------------------------------------------------------------- */
+input[type="checkbox"]:not(.tag-badge-item input):not(.settings-choice-card input):not(.provider-tab-item input):not(.settings-toggle input) {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 6.5px !important;
+  border: 1.5px solid rgba(100, 116, 139, 0.42) !important;
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+  display: inline-grid !important;
+  place-content: center !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  position: relative !important;
+  transition: background-color 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease !important;
+}
+
+html[data-agy-theme="dark"] input[type="checkbox"]:not(.tag-badge-item input):not(.settings-choice-card input):not(.provider-tab-item input):not(.settings-toggle input) {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+input[type="checkbox"]:not(.tag-badge-item input):not(.settings-choice-card input):not(.provider-tab-item input):not(.settings-toggle input):hover:not(:disabled) {
+  border-color: var(--ios-tint) !important;
+  background-color: var(--ios-tint-soft) !important;
+}
+
+input[type="checkbox"]:not(.tag-badge-item input):not(.settings-choice-card input):not(.provider-tab-item input):not(.settings-toggle input)::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transform: scale(0.55);
+  transition: opacity 0.14s ease, transform 0.18s cubic-bezier(0.22, 1.25, 0.36, 1);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8.4 6.5 11.7 12.8 4.6'/%3E%3C/svg%3E");
+}
+
+input[type="checkbox"]:not(.tag-badge-item input):not(.settings-choice-card input):not(.provider-tab-item input):not(.settings-toggle input):checked,
+input[type="checkbox"]:not(.tag-badge-item input):not(.settings-choice-card input):not(.provider-tab-item input):not(.settings-toggle input):indeterminate {
+  background-color: var(--ios-tint) !important;
+  border-color: var(--ios-tint) !important;
+  box-shadow: 0 2px 7px rgba(0, 122, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+input[type="checkbox"]:not(.tag-badge-item input):not(.settings-choice-card input):not(.provider-tab-item input):not(.settings-toggle input):checked::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+input[type="checkbox"]:not(.tag-badge-item input):not(.settings-choice-card input):not(.provider-tab-item input):not(.settings-toggle input):indeterminate::after {
+  opacity: 1;
+  transform: scale(1);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M3.5 8h9'/%3E%3C/svg%3E");
+}
+
+input[type="checkbox"]:not(.tag-badge-item input):not(.settings-choice-card input):not(.provider-tab-item input):not(.settings-toggle input):focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3.5px var(--ios-tint-soft) !important;
+}
+
+input[type="checkbox"]:not(.tag-badge-item input):not(.settings-choice-card input):not(.provider-tab-item input):not(.settings-toggle input):active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+input[type="checkbox"]:not(.tag-badge-item input):not(.settings-choice-card input):not(.provider-tab-item input):not(.settings-toggle input):disabled {
+  opacity: 0.42 !important;
+  cursor: not-allowed !important;
+}
+
+/* Clean tinted row state when selected (removes upstream left-side bar & blinding #eff6ff) */
+.account-panel.account-selection-mode .account-item:has(.account-select-checkbox:checked),
+.account-item:has(.account-select-checkbox:checked),
+#emailList .email-item:has(.email-checkbox:checked) {
+  background: var(--ios-tint-soft) !important;
+  border-color: rgba(0, 122, 255, 0.28) !important;
+  box-shadow: none !important;
+}
+
+/* Native iOS / macOS Pill Toggle Switches for .settings-toggle */
+.settings-toggle {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 13px !important;
+  border-radius: 13px !important;
+  background: var(--glass-field) !important;
+  border: 0.5px solid var(--ios-sep) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: border-color 0.16s ease, background-color 0.16s ease !important;
+}
+
+.settings-toggle:hover {
+  border-color: rgba(0, 122, 255, 0.35) !important;
+}
+
+.settings-toggle .form-label {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 550 !important;
+  color: var(--ios-label) !important;
+  line-height: 1.35 !important;
+  flex: 1 1 auto !important;
+}
+
+.settings-toggle input[type="checkbox"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 42px !important;
+  height: 24px !important;
+  min-width: 42px !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: rgba(120, 126, 142, 0.28) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  order: 2 !important;
+  transition: background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
+}
+
+html[data-agy-theme="dark"] .settings-toggle input[type="checkbox"] {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+.settings-toggle input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.settings-toggle input[type="checkbox"]:checked {
+  background: var(--ios-tint) !important;
+}
+
+.settings-toggle input[type="checkbox"]:checked::after {
+  transform: translateX(18px);
+}
+
+.settings-toggle input[type="checkbox"]:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3.5px var(--ios-tint-soft) !important;
+}
+
+.settings-toggle input[type="checkbox"]:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+/* Themed thin scrollbars on desktop modals & panels (eliminates glaring white browser scrollbar in dark mode) */
+@media (min-width: 769px) {
+  .modal-body,
+  .agy-api-scroll-body,
+  #accountList,
+  #emailList,
+  #emailDetail {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 128, 148, 0.32) transparent;
+  }
+
+  .modal-body::-webkit-scrollbar,
+  .agy-api-scroll-body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .modal-body::-webkit-scrollbar-track,
+  .agy-api-scroll-body::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .modal-body::-webkit-scrollbar-thumb,
+  .agy-api-scroll-body::-webkit-scrollbar-thumb {
+    background: rgba(120, 128, 148, 0.30);
+    border-radius: 999px;
+  }
+}
+
+/* Hide upstream self-update buttons, version nag badges & upstream repo changelog links */
+#appVersionUpgradeBadge,
+#appVersionDockerUpdateBtn,
+#appVersionWindowsUpdateBtn,
+#releaseNoticeModal,
+#appVersionPopover a[href*="assast/outlookEmail"] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Universal Modals, Full-Screen Subpages & Dark-Mode Interior Hardening
+   -------------------------------------------------------------------------- */
+.modal.show {
+  background: var(--glass-scrim) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  z-index: 2200 !important;
+}
+
+.modal.show .modal-content {
+  background: var(--glass-sheet) !important;
+  backdrop-filter: saturate(195%) blur(28px) !important;
+  -webkit-backdrop-filter: saturate(195%) blur(28px) !important;
+  border: 0.5px solid var(--glass-chrome-border) !important;
+  box-shadow: var(--glass-chrome-shadow) !important;
+  color: var(--ios-label) !important;
+  border-radius: 24px !important;
+}
+
+.modal-header,
+.modal-footer {
+  background: transparent !important;
+  border-color: var(--ios-sep) !important;
+}
+
+.modal-content h3,
+.modal-content h4,
+.modal-content h5,
+.modal-content .form-label,
+.forwarding-page h1,
+.forwarding-page h2,
+.forwarding-page h3,
+.refresh-strategy-page h1,
+.refresh-strategy-page h2,
+.refresh-strategy-page h3 {
+  color: var(--ios-label) !important;
+}
+
+.modal-content p,
+.modal-content .form-hint,
+.modal-content .settings-note,
+.forwarding-muted {
+  color: var(--ios-label-2) !important;
+}
+
+.modal-content .settings-nav,
+.modal-content .settings-section-card,
+.modal-content .oauth-section,
+.modal-content .refresh-summary-card,
+.modal-content .channel-card,
+.modal-content .share-card,
+.modal-content table,
+.modal-content thead,
+.modal-content th,
+.modal-content td,
+.forwarding-editor,
+.forwarding-runtime,
+.forwarding-table-wrap,
+.refresh-strategy-panel,
+.refresh-strategy-subpanel,
+.refresh-strategy-option {
+  background: var(--glass-platter) !important;
+  border-color: var(--ios-sep) !important;
+  color: var(--ios-label) !important;
+}
+
+html[data-agy-theme="dark"] .modal-content [style*="background"],
+html[data-agy-theme="dark"] .forwarding-page [style*="background"],
+html[data-agy-theme="dark"] .refresh-strategy-page [style*="background"] {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  color: var(--ios-label) !important;
+  border-color: var(--ios-sep) !important;
+}
+
+.modal-content .settings-nav-item {
+  color: var(--ios-label-2) !important;
+  border-radius: 12px !important;
+}
+
+.modal-content .settings-nav-item.active,
+.modal-content .settings-nav-item:hover {
+  background: var(--ios-tint-soft) !important;
+  color: var(--ios-tint) !important;
+}
+
+.modal-content .form-input,
+.modal-content select,
+.modal-content textarea,
+.forwarding-page .form-input,
+.forwarding-page .form-select,
+.refresh-strategy-page .form-input {
+  border-radius: 12px !important;
+  background: var(--glass-field) !important;
+  color: var(--ios-label) !important;
+  border: 0.5px solid var(--ios-sep) !important;
+}
+
+.modal-content .btn-primary,
+.forwarding-page .btn-primary,
+.refresh-strategy-page .btn-primary {
+  background: var(--ios-tint) !important;
+  border-color: var(--ios-tint) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+.modal-content .btn-secondary,
+.forwarding-page .btn-secondary,
+.refresh-strategy-page .btn-secondary {
+  background: var(--glass-field) !important;
+  border: 0.5px solid var(--ios-sep) !important;
+  color: var(--ios-label) !important;
+  border-radius: 999px !important;
+}
+
+.modal-content .btn-danger,
+.forwarding-danger {
+  background: var(--ios-destructive-soft) !important;
+  border: 0.5px solid rgba(255, 59, 48, 0.28) !important;
+  color: var(--ios-destructive) !important;
+  border-radius: 999px !important;
+}
+
+/* --------------------------------------------------------------------------
+   4B. Redesigned #settingsModal ("Pengaturan Sistem") — Tabbed Preferences
+   -------------------------------------------------------------------------- */
+#settingsModal .settings-modal-content {
+  width: min(920px, calc(100vw - 36px)) !important;
+  max-height: min(86dvh, 760px) !important;
+  border-radius: 24px !important;
+  overflow: hidden !important;
+}
+
+#settingsModal .modal-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 15px 20px !important;
+  border-bottom: 0.5px solid var(--ios-sep) !important;
+  background: transparent !important;
+}
+
+#settingsModal .modal-header .modal-close {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  border-radius: 999px !important;
+  border: 0.5px solid var(--ios-sep) !important;
+  background: var(--glass-field) !important;
+  color: var(--ios-label-2) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+#settingsModal .modal-header .modal-close:hover {
+  background: var(--ios-tint-soft) !important;
+  color: var(--ios-tint) !important;
+}
+
+#settingsModal .settings-sidebar-title,
+#settingsModal .settings-section-kicker {
+  display: none !important;
+}
+
+#settingsModal[data-agy-tabbed="1"] .settings-content > .settings-section {
+  display: none !important;
+  border-top: none !important;
+  margin: 0 !important;
+  padding-top: 0 !important;
+}
+
+#settingsModal[data-agy-tabbed="1"] .settings-content > .settings-section.is-agy-active-section {
+  display: block !important;
+}
+
+#settingsModal .settings-section-head {
+  margin-bottom: 14px !important;
+  grid-column: auto !important;
+  padding-top: 0 !important;
+}
+
+#settingsModal .settings-section-head h4 {
+  margin: 0 0 4px !important;
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--ios-label) !important;
+}
+
+#settingsModal .settings-section-head p {
+  margin: 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  color: var(--ios-label-2) !important;
+}
+
+#settingsModal .settings-panel {
+  grid-column: auto !important;
+  background: var(--glass-platter) !important;
+  border: 0.5px solid var(--glass-platter-border) !important;
+  box-shadow: var(--glass-platter-shadow) !important;
+  border-radius: 18px !important;
+  padding: 16px !important;
+}
+
+#settingsModal .settings-section > .settings-panel + .settings-panel {
+  margin-top: 14px !important;
+}
+
+#settingsModal .settings-subpanel,
+#settingsModal .cloudflare-channel-row,
+#settingsModal .skin-card,
+#settingsModal .settings-note {
+  background: var(--glass-field) !important;
+  border: 0.5px solid var(--ios-sep) !important;
+  border-radius: 14px !important;
+  color: var(--ios-label) !important;
+}
+
+#settingsModal .cloudflare-channel-row-title,
+#settingsModal .skin-card__title,
+#settingsModal .settings-choice-card__title {
+  color: var(--ios-label) !important;
+}
+
+#settingsModal .settings-choice-card__meta,
+#settingsModal .skin-card__meta {
+  color: var(--ios-label-2) !important;
+}
+
+#settingsModal .settings-choice-card__content {
+  background: var(--glass-field) !important;
+  border: 1px solid var(--ios-sep) !important;
+  border-radius: 14px !important;
+  padding: 13px 15px !important;
+}
+
+#settingsModal .settings-choice-card input:checked + .settings-choice-card__content {
+  border-color: var(--ios-tint) !important;
+  background: var(--ios-tint-soft) !important;
+  box-shadow: 0 0 0 1px var(--ios-tint) !important;
+  transform: none !important;
+}
+
+#settingsModal .cloudflare-channel-pill,
+#settingsModal .skin-pill {
+  background: var(--ios-tint-soft) !important;
+  color: var(--ios-tint) !important;
+}
+
+#settingsModal .form-label {
+  display: block;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--ios-label) !important;
+  margin-bottom: 6px !important;
+}
+
+#settingsModal .form-input,
+#settingsModal .form-select,
+#settingsModal select {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 13px !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--ios-sep) !important;
+  background: var(--glass-field) !important;
+  color: var(--ios-label) !important;
+  font-size: 13.5px !important;
+  box-sizing: border-box !important;
+}
+
+#settingsModal textarea.form-input,
+#settingsModal .form-textarea {
+  min-height: 84px !important;
+  height: auto !important;
+  padding: 10px 13px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--ios-sep) !important;
+  background: var(--glass-field) !important;
+  color: var(--ios-label) !important;
+}
+
+#settingsModal .form-input:focus,
+#settingsModal .form-select:focus,
+#settingsModal select:focus,
+#settingsModal textarea:focus {
+  outline: none !important;
+  border-color: var(--ios-tint) !important;
+  box-shadow: 0 0 0 3px var(--ios-tint-soft) !important;
+}
+
+#settingsModal .form-hint {
+  font-size: 11.5px !important;
+  line-height: 1.45 !important;
+  color: var(--ios-label-2) !important;
+  margin-top: 5px !important;
+}
+
+.agy-settings-api-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--glass-field);
+  border: 0.5px solid var(--ios-sep);
+}
+
+#settingsModal .settings-sidebar-link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 9px 12px !important;
+  border-radius: 11px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--ios-label-2) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+#settingsModal .settings-sidebar-link .agy-settings-nav-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.88;
+}
+
+#settingsModal .settings-sidebar-link .agy-settings-nav-lbl,
+#settingsModal .settings-sidebar-link strong {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+  line-height: 1.2 !important;
+}
+
+#settingsModal .settings-sidebar-link > span:not(.agy-settings-nav-ico) {
+  display: none !important;
+}
+
+#settingsModal .settings-sidebar-link:hover:not(.is-active) {
+  background: var(--glass-field) !important;
+  color: var(--ios-label) !important;
+}
+
+#settingsModal .settings-sidebar-link.is-active {
+  background: var(--ios-tint) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(0, 122, 255, 0.25) !important;
+}
+
+#settingsModal .settings-sidebar-link.is-active .agy-settings-nav-ico,
+#settingsModal .settings-sidebar-link.is-active svg,
+#settingsModal .settings-sidebar-link.is-active svg * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+
+#settingsModal .settings-panel .btn,
+#settingsModal .cloudflare-channel-actions .btn,
+#settingsModal .skin-card__actions .btn {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 13px !important;
+  border-radius: 10px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#settingsModal .modal-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  padding: 12px 20px !important;
+  border-top: 0.5px solid var(--ios-sep) !important;
+  background: transparent !important;
+}
+
+#settingsModal .modal-footer .btn {
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 0 18px !important;
+  border-radius: 11px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+@media (min-width: 769px) {
+  #settingsModal .settings-modal-body {
+    padding: 18px 22px !important;
+  }
+
+  #settingsModal .settings-shell {
+    display: grid !important;
+    grid-template-columns: 204px minmax(0, 1fr) !important;
+    gap: 20px !important;
+    align-items: start !important;
+  }
+
+  #settingsModal .settings-sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #settingsModal .settings-sidebar-card {
+    padding: 7px !important;
+    border-radius: 16px !important;
+    background: var(--glass-platter) !important;
+    border: 0.5px solid var(--glass-platter-border) !important;
+  }
+
+  #settingsModal .settings-sidebar-list {
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+  }
+}
+
+.forwarding-page:not([hidden]),
+.refresh-strategy-page:not([hidden]),
+.fullscreen-email-modal.show {
+  background: var(--ios-canvas) !important;
+  background-color: var(--ios-canvas-solid) !important;
+  color: var(--ios-label) !important;
+}
+
+.fullscreen-email-header {
+  background: var(--glass-chrome) !important;
+  backdrop-filter: saturate(190%) blur(22px) !important;
+  -webkit-backdrop-filter: saturate(190%) blur(22px) !important;
+  border-bottom: 0.5px solid var(--ios-sep) !important;
+  color: var(--ios-label) !important;
+}
+
+.raw-email-content {
+  background: var(--glass-platter) !important;
+  color: var(--ios-label) !important;
+  border-radius: 16px !important;
+}
+
+.toast {
+  border-radius: 999px !important;
+  background: var(--glass-chrome) !important;
+  backdrop-filter: saturate(200%) blur(24px) !important;
+  -webkit-backdrop-filter: saturate(200%) blur(24px) !important;
+  color: var(--ios-label) !important;
+  border: 0.5px solid var(--glass-chrome-border) !important;
+  box-shadow: var(--glass-chrome-shadow) !important;
+  z-index: 2500 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Adaptive Tablet (769px–1120px) & Widescreen Desktop (> 1120px) Workspace
+   -------------------------------------------------------------------------- */
+@media (min-width: 769px) {
+  .agy-m-only,
+  #agyMobileDock,
+  #agySettingsPane,
+  #agyGroupSheet,
+  #agyMailboxSheet,
+  #agyDomainSheet {
+    display: none !important;
+  }
+
+  /* Guided Temp Mail Creator (#agyTempSheet), TTL Editor (#agyCfTtlSheet), API Manager (#agyApiKeysSheet) & Unified Search (#agyUnifiedSearchSheet) render as centered Liquid Glass Dialogs on Tablet & Desktop! */
+  #agyTempSheet.agy-sheet-scrim,
+  #agyCfTtlSheet.agy-sheet-scrim,
+  #agyApiKeysSheet.agy-sheet-scrim,
+  #agyUnifiedSearchSheet.agy-sheet-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 2250;
+    background: var(--glass-scrim);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  #agyTempSheet.agy-sheet-scrim.is-open,
+  #agyCfTtlSheet.agy-sheet-scrim.is-open,
+  #agyApiKeysSheet.agy-sheet-scrim.is-open,
+  #agyUnifiedSearchSheet.agy-sheet-scrim.is-open {
+    display: flex !important;
+  }
+
+  #agyTempSheet .agy-sheet-panel,
+  #agyCfTtlSheet .agy-sheet-panel,
+  #agyApiKeysSheet .agy-sheet-panel,
+  #agyUnifiedSearchSheet .agy-sheet-panel {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 460px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    border-radius: 26px;
+    border: 0.5px solid var(--glass-chrome-border);
+    box-shadow: var(--glass-chrome-shadow);
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #agyApiKeysSheet .agy-sheet-panel.agy-api-sheet-wide,
+  #agyUnifiedSearchSheet .agy-sheet-panel.agy-api-sheet-wide {
+    max-width: 580px;
+    overflow: hidden !important;
+  }
+
+  #agyTempSheet .agy-sheet-panel > .agy-glass-fx,
+  #agyCfTtlSheet .agy-sheet-panel > .agy-glass-fx,
+  #agyApiKeysSheet .agy-sheet-panel > .agy-glass-fx,
+  #agyUnifiedSearchSheet .agy-sheet-panel > .agy-glass-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--glass-sheet);
+    backdrop-filter: saturate(200%) blur(32px);
+    -webkit-backdrop-filter: saturate(200%) blur(32px);
+  }
+
+  #agyTempSheet .agy-sheet-panel > *:not(.agy-glass-fx),
+  #agyCfTtlSheet .agy-sheet-panel > *:not(.agy-glass-fx),
+  #agyApiKeysSheet .agy-sheet-panel > *:not(.agy-glass-fx),
+  #agyUnifiedSearchSheet .agy-sheet-panel > *:not(.agy-glass-fx) {
+    position: relative;
+    z-index: 1;
+  }
+
+  #agyTempSheet .agy-sheet-grabber,
+  #agyCfTtlSheet .agy-sheet-grabber,
+  #agyApiKeysSheet .agy-sheet-grabber,
+  #agyUnifiedSearchSheet .agy-sheet-grabber {
+    display: none;
+  }
+
+  /* Liquid Glass Desktop & Tablet Workspace Shell */
+  body:has(.main-container) {
+    background: var(--ios-canvas) !important;
+    background-color: var(--ios-canvas-solid) !important;
+    background-attachment: fixed !important;
+    color: var(--ios-label) !important;
+    overflow: hidden !important;
+    height: 100dvh !important;
+  }
+
+  .navbar {
+    position: fixed !important;
+    top: 10px !important;
+    left: 14px !important;
+    right: 14px !important;
+    height: 54px !important;
+    padding: 0 16px !important;
+    gap: 12px !important;
+    border-radius: 18px !important;
+    background: var(--glass-chrome) !important;
+    backdrop-filter: saturate(195%) blur(24px) !important;
+    -webkit-backdrop-filter: saturate(195%) blur(24px) !important;
+    border: 0.5px solid var(--glass-chrome-border) !important;
+    box-shadow: var(--glass-chrome-shadow) !important;
+    color: var(--ios-label) !important;
+    z-index: 900 !important;
+  }
+
+  .navbar-brand {
+    gap: 10px !important;
+  }
+
+  .navbar-brand-title {
+    color: var(--ios-label) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.018em !important;
+  }
+
+  .current-account {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    max-width: clamp(180px, 26vw, 380px) !important;
+    overflow: hidden !important;
+    background: var(--glass-field) !important;
+    border: 0.5px solid var(--ios-sep) !important;
+    color: var(--ios-label-2) !important;
+    border-radius: 999px !important;
+    padding: 5px 14px !important;
+  }
+
+  #currentAccountEmail {
+    color: var(--ios-label) !important;
+    font-weight: 600 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  .navbar-btn,
+  .navbar-icon-btn {
+    background: var(--glass-field) !important;
+    border: 0.5px solid var(--ios-sep) !important;
+    color: var(--ios-label) !important;
+    border-radius: 999px !important;
+  }
+
+  .navbar-btn:hover,
+  .navbar-icon-btn:hover {
+    background: var(--ios-tint-soft) !important;
+    border-color: rgba(0, 122, 255, 0.28) !important;
+    color: var(--ios-tint) !important;
+  }
+
+  .navbar-dropdown-menu,
+  .account-menu-panel {
+    background: var(--glass-sheet) !important;
+    backdrop-filter: saturate(200%) blur(26px) !important;
+    -webkit-backdrop-filter: saturate(200%) blur(26px) !important;
+    border: 0.5px solid var(--glass-chrome-border) !important;
+    box-shadow: var(--glass-chrome-shadow) !important;
+    border-radius: 16px !important;
+    color: var(--ios-label) !important;
+  }
+
+  .dropdown-item,
+  .account-action-btn {
+    color: var(--ios-label) !important;
+    border-radius: 10px !important;
+  }
+
+  .dropdown-item:hover,
+  .account-action-btn:hover {
+    background: var(--ios-tint-soft) !important;
+    color: var(--ios-tint) !important;
+  }
+
+  /* Split-Pane Main Container */
+  .main-container {
+    margin-top: 64px !important;
+    height: calc(100dvh - 64px) !important;
+    padding: 10px 14px 14px !important;
+    gap: 12px !important;
+    background: transparent !important;
+  }
+
+  .content-area {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    gap: 12px !important;
+    background: transparent !important;
+  }
+
+  .group-panel,
+  .account-panel,
+  .email-list-panel,
+  .email-detail-panel {
+    background: var(--glass-platter) !important;
+    backdrop-filter: saturate(185%) blur(22px) !important;
+    -webkit-backdrop-filter: saturate(185%) blur(22px) !important;
+    border: 0.5px solid var(--glass-platter-border) !important;
+    box-shadow: var(--glass-platter-shadow) !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+  }
+
+  /* Adaptive column widths: Widescreen Desktop (> 1120px) */
+  .group-panel {
+    width: clamp(188px, 14vw, 224px) !important;
+  }
+
+  .account-panel {
+    width: clamp(280px, 22vw, 338px) !important;
+  }
+
+  .email-list-panel {
+    width: clamp(290px, 23vw, 356px) !important;
+  }
+
+  .email-detail-panel {
+    flex: 1 1 0 !important;
+    min-width: 320px !important;
+  }
+
+  /* Adaptive Tablet & Split-Screen (769px – 1120px): floating drawer for Groups, generous 3-pane flow */
+  @media (max-width: 1120px) {
+    .current-account > span:first-child:not(#currentAccountEmail) {
+      display: none !important;
+    }
+
+    #folderTabs .folder-tab svg {
+      display: none !important;
+    }
+
+    .account-panel {
+      width: clamp(244px, 27vw, 286px) !important;
+    }
+
+    .email-list-panel {
+      width: clamp(252px, 28vw, 300px) !important;
+    }
+
+    .email-detail-panel {
+      min-width: 260px !important;
+    }
+
+    body:not(.group-panel-collapsed) .group-panel {
+      position: fixed !important;
+      top: 74px !important;
+      bottom: 14px !important;
+      left: 14px !important;
+      width: 228px !important;
+      z-index: 950 !important;
+      background: var(--glass-sheet) !important;
+      box-shadow: var(--glass-chrome-shadow) !important;
+    }
+  }
+
+  /* Neutralize editorial.css hardcoded warm colors inside Desktop/Tablet panes */
+  .panel-header,
+  .account-panel-header,
+  .account-toolbar,
+  .email-list-header,
+  .email-detail-toolbar {
+    background: transparent !important;
+    border-bottom: 0.5px solid var(--ios-sep) !important;
+  }
+
+  h1, h2, h3, h4,
+  .panel-title,
+  .account-panel-title,
+  .email-list-header h2,
+  .email-detail-subject,
+  .account-email,
+  .email-from,
+  .email-subject,
+  .group-name {
+    color: var(--ios-label) !important;
+  }
+
+  .email-list-hint,
+  .email-preview,
+  .email-date,
+  .email-recipient,
+  .email-detail-meta,
+  .email-detail-meta-label,
+  .toolbar-label {
+    color: var(--ios-label-2) !important;
+  }
+
+  .account-panel-header-actions {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 6px !important;
+  }
+
+  #currentGroupName {
+    display: inline-block !important;
+    color: var(--ios-label) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.012em !important;
+  }
+
+  .search-input,
+  .search-scope-select,
+  .account-page-size-select {
+    background: var(--glass-field) !important;
+    border: 0.5px solid var(--ios-sep) !important;
+    border-radius: 12px !important;
+    color: var(--ios-label) !important;
+  }
+
+  textarea#globalSearch.search-input {
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    padding: 7px 12px !important;
+    line-height: 20px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    resize: none !important;
+  }
+
+  .group-item,
+  .account-item,
+  .email-item {
+    background: var(--skin-surface) !important;
+    border: 0.5px solid var(--ios-sep) !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+  }
+
+  .group-item.active,
+  .account-item.active,
+  .email-item.active,
+  .email-item.newly-synced {
+    background: var(--glass-platter-active) !important;
+    border: 1px solid rgba(0, 122, 255, 0.38) !important;
+    box-shadow: none !important;
+  }
+
+  .group-item.active::before,
+  .account-item.active::before,
+  .email-item.active::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .panel-action-btn,
+  .refresh-btn,
+  .email-detail-action-btn,
+  .toggle-list-btn {
+    border-radius: 999px !important;
+    background: var(--glass-field) !important;
+    border: 0.5px solid var(--ios-sep) !important;
+    color: var(--ios-label) !important;
+  }
+
+  .panel-action-btn-primary,
+  .compose-mail-btn {
+    background: var(--ios-tint) !important;
+    border-color: var(--ios-tint) !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+  }
+
+  .email-list-header {
+    padding: 14px 14px 12px !important;
+  }
+
+  .email-list-header-top {
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    margin-bottom: 10px !important;
+    gap: 8px !important;
+  }
+
+  .email-list-title-wrap {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    gap: 4px !important;
+  }
+
+  .email-list-header-actions {
+    flex-shrink: 0 !important;
+  }
+
+  #folderTabs:not([style*="display: none"]):not([style*="display:none"]) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: var(--glass-field) !important;
+    border-radius: 999px !important;
+    padding: 3px !important;
+    gap: 3px !important;
+    border: none !important;
+  }
+
+  body[data-agy-temp-active="1"] #folderTabs {
+    display: none !important;
+  }
+
+  #folderTabs .folder-tab {
+    min-width: 0 !important;
+    height: 31px !important;
+    padding: 0 6px !important;
+    border-radius: 999px !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--ios-label-2) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    font-size: 11.5px !important;
+    overflow: hidden !important;
+  }
+
+  #folderTabs .folder-tab span {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  #folderTabs .folder-tab svg {
+    flex-shrink: 0 !important;
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  #folderTabs .folder-tab.active {
+    background: var(--glass-seg-pill) !important;
+    box-shadow: var(--glass-seg-shadow) !important;
+    color: var(--ios-label) !important;
+    font-weight: 600 !important;
+  }
+
+  .email-item {
+    padding: 12px !important;
+    margin: 0 10px 8px !important;
+    gap: 10px !important;
+  }
+
+  .email-top-row {
+    align-items: baseline !important;
+    gap: 6px !important;
+  }
+
+  .email-top-main {
+    align-items: center !important;
+    row-gap: 4px !important;
+    column-gap: 6px !important;
+  }
+
+  .email-unread-dot {
+    margin-top: 0 !important;
+  }
+
+  .email-sender-block {
+    flex: 1 1 108px !important;
+    min-width: 96px !important;
+  }
+
+  .email-folder-badge {
+    font-size: 10.5px !important;
+    padding: 1px 7px !important;
+    border-radius: 999px !important;
+    background: var(--ios-tint-soft) !important;
+    color: var(--ios-tint) !important;
+    border: none !important;
+  }
+
+  .email-date {
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  .provider-filter-btn,
+  .sort-btn {
+    border-radius: 999px !important;
+    background: var(--glass-field) !important;
+    border: 0.5px solid transparent !important;
+    color: var(--ios-label-2) !important;
+  }
+
+  .provider-filter-btn.active,
+  .sort-btn.active {
+    background: var(--ios-tint) !important;
+    color: #ffffff !important;
+  }
+
+  #emailDetail {
+    padding: 16px 18px 24px !important;
+    background: transparent !important;
+  }
+
+  .email-detail-header {
+    background: var(--skin-surface) !important;
+    border: 0.5px solid var(--ios-sep) !important;
+    border-radius: 16px !important;
+    padding: 16px 18px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .email-detail-body {
+    background: var(--reader-paper) !important;
+    border: 0.5px solid var(--ios-sep) !important;
+    border-radius: 16px !important;
+    padding: 16px 18px !important;
+    color: var(--ios-label) !important;
+  }
+
+  .empty-state {
+    background: transparent !important;
+    color: var(--ios-label-2) !important;
+  }
+
+  /* Desktop Batch Action Bar Liquid Glass Upgrade */
+  .batch-action-bar {
+    background: var(--glass-sheet) !important;
+    backdrop-filter: saturate(200%) blur(26px) !important;
+    -webkit-backdrop-filter: saturate(200%) blur(26px) !important;
+    border: 0.5px solid var(--glass-chrome-border) !important;
+    box-shadow: var(--glass-chrome-shadow) !important;
+    border-radius: 18px !important;
+    z-index: 960 !important;
+  }
+
+  #batchActionBar::before {
+    background: var(--glass-sheet) !important;
+    border-color: var(--glass-chrome-border) !important;
+  }
+
+  .batch-action-bar__summary {
+    background: var(--glass-field) !important;
+    border-color: var(--ios-sep) !important;
+  }
+
+  .batch-selection-count {
+    color: var(--ios-label) !important;
+  }
+
+  .batch-btn {
+    border-radius: 999px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Phone Thumb-First Shell (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* ------------------------------------------------------------------------
+     3. Base App Shell Reset & Pane Routing (body.agy-ios-mobile)
+     ------------------------------------------------------------------------ */
+  body.agy-ios-mobile {
+    background: var(--ios-canvas) !important;
+    background-color: var(--ios-canvas-solid) !important;
+    color: var(--ios-label) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, system-ui, sans-serif !important;
+    overflow: hidden !important;
+    height: 100dvh !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body.agy-ios-mobile,
+  body.agy-ios-mobile * {
+    scrollbar-width: none;
+  }
+
+  body.agy-ios-mobile ::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+  }
+
+  /* Hide legacy desktop/quickbar chrome on mobile immediately (even before JS adds .agy-ios-mobile) */
+  body:has(.main-container) .navbar,
+  body:has(.main-container) #mobileQuickbar,
+  body:has(.main-container) #groupPanel,
+  body:has(.main-container) #mobilePanelScrim,
+  body:has(.main-container) .account-panel-header,
+  body:has(.main-container) .email-list-header-top,
+  body.agy-ios-mobile .navbar,
+  body.agy-ios-mobile #mobileQuickbar,
+  body.agy-ios-mobile #groupPanel,
+  body.agy-ios-mobile #mobilePanelScrim,
+  body.agy-ios-mobile .account-panel-header,
+  body.agy-ios-mobile .email-list-header-top {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile .main-container {
+    margin-top: 0 !important;
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  /* Tab visibility switching */
+  body.agy-ios-mobile[data-agy-tab="accounts"] .content-area,
+  body.agy-ios-mobile[data-agy-tab="accounts"] #agySettingsPane,
+  body.agy-ios-mobile[data-agy-tab="tempmail"] .content-area,
+  body.agy-ios-mobile[data-agy-tab="tempmail"] #agySettingsPane {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile[data-agy-tab="inbox"] #accountPanel,
+  body.agy-ios-mobile[data-agy-tab="inbox"] #agySettingsPane {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile[data-agy-tab="settings"] #accountPanel,
+  body.agy-ios-mobile[data-agy-tab="settings"] .content-area {
+    display: none !important;
+  }
+
+  /* Make #accountPanel a full-screen native iOS view instead of offscreen drawer */
+  body.agy-ios-mobile[data-agy-tab="accounts"] #accountPanel,
+  body.agy-ios-mobile[data-agy-tab="tempmail"] #accountPanel {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100dvh !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 1 !important;
+  }
+
+  body.agy-ios-mobile[data-agy-tab="inbox"] .content-area {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    background: transparent !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Reusable Liquid Glass Primitives
+     ------------------------------------------------------------------------ */
+  .agy-glass-platter {
+    background: var(--glass-platter);
+    border: 0.5px solid var(--glass-platter-border);
+    box-shadow: var(--glass-platter-shadow);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .agy-glass-chrome {
+    position: relative;
+    overflow: hidden;
+    border: 0.5px solid var(--glass-chrome-border);
+    box-shadow: var(--glass-chrome-shadow);
+  }
+
+  .agy-glass-chrome > .agy-glass-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--glass-chrome);
+    backdrop-filter: saturate(200%) blur(24px);
+    -webkit-backdrop-filter: saturate(200%) blur(24px);
+  }
+
+  .agy-glass-chrome > *:not(.agy-glass-fx) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .agy-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--glass-chrome);
+    backdrop-filter: saturate(190%) blur(20px);
+    -webkit-backdrop-filter: saturate(190%) blur(20px);
+    border: 0.5px solid var(--glass-chrome-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 8px rgba(15, 23, 42, 0.06);
+    color: var(--ios-label);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    transition: transform 120ms ease, opacity 120ms ease;
+  }
+
+  .agy-pill-btn:active {
+    transform: scale(0.96);
+    opacity: 0.86;
+  }
+
+  .agy-icon-pill {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: var(--ios-tint);
+    flex-shrink: 0;
+  }
+
+  .agy-tint-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: none;
+    background: var(--ios-tint) !important;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 122, 255, 0.26);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease, opacity 120ms ease;
+  }
+
+  .agy-tint-btn:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+  }
+
+  .agy-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Injected iOS Top Bars & Large Titles
+     ------------------------------------------------------------------------ */
+  .agy-ios-header {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .agy-ios-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .agy-ios-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .agy-ios-large-title {
+    margin: 0 !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.024em !important;
+    line-height: 1.15 !important;
+    color: var(--ios-label) !important;
+  }
+
+  .agy-ios-link-btn {
+    background: none !important;
+    border: none !important;
+    padding: 4px 2px !important;
+    color: var(--ios-tint) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+  }
+
+  /* Segmented Control (iOS Sliding Glass Track) */
+  .agy-seg-track {
+    display: grid;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--glass-field);
+  }
+
+  .agy-seg-btn {
+    height: 29px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ios-label-2) !important;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 140ms ease, box-shadow 140ms ease;
+    padding: 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .agy-seg-btn.is-active {
+    background: var(--glass-seg-pill);
+    box-shadow: var(--glass-seg-shadow);
+    color: var(--ios-label) !important;
+    font-weight: 600;
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Account & Temp Mail Toolbar + Inset-Grouped Platter (#accountList)
+     ------------------------------------------------------------------------ */
+  body.agy-ios-mobile .account-toolbar {
+    background: transparent !important;
+    border: none !important;
+    padding: 2px 16px 10px !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.agy-ios-mobile .search-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  body.agy-ios-mobile #globalSearch {
+    flex: 1 1 auto !important;
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 8px 14px !important;
+    border-radius: 12px !important;
+    border: 0.5px solid transparent !important;
+    background: var(--glass-field) !important;
+    color: var(--ios-label) !important;
+    font-size: 15px !important;
+    line-height: 20px !important;
+    resize: none !important;
+    box-shadow: none !important;
+  }
+
+  body.agy-ios-mobile #globalSearch::placeholder {
+    color: var(--ios-label-3) !important;
+  }
+
+  body.agy-ios-mobile #accountSearchScopeWrap {
+    display: none !important;
+  }
+
+  /* Hide native temp filter row (replaced by our plain-language segmented bar) */
+  body.agy-ios-mobile #tempEmailProviderFilter {
+    display: none !important;
+  }
+
+  /* Collapsible Sort & Tag filter drawer inside Accounts tab */
+  body.agy-ios-mobile:not([data-agy-filters="open"]) .account-toolbar .sort-control,
+  body.agy-ios-mobile:not([data-agy-filters="open"]) .account-toolbar #accountListOptionsRow {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile[data-agy-tab="tempmail"] .account-toolbar .sort-control,
+  body.agy-ios-mobile[data-agy-tab="tempmail"] .account-toolbar #accountListOptionsRow {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile[data-agy-filters="open"] .account-toolbar .sort-control,
+  body.agy-ios-mobile[data-agy-filters="open"] .account-toolbar #accountListOptionsRow {
+    background: var(--glass-platter) !important;
+    border: 0.5px solid var(--glass-platter-border) !important;
+    border-radius: 14px !important;
+    padding: 8px 10px !important;
+  }
+
+  /* Scrollable Inset-Grouped Account/TempMail Platter */
+  body.agy-ios-mobile #accountList {
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    padding: 2px 16px 106px !important;
+    background: transparent !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 86px), rgba(0, 0, 0, 0.34) calc(100% - 34px), rgba(0, 0, 0, 0.05) 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 86px), rgba(0, 0, 0, 0.34) calc(100% - 34px), rgba(0, 0, 0, 0.05) 100%);
+  }
+
+  body.agy-ios-mobile #accountList .account-item {
+    margin: 0 !important;
+    border: none !important;
+    border-left: 0.5px solid var(--glass-platter-border) !important;
+    border-right: 0.5px solid var(--glass-platter-border) !important;
+    border-radius: 0 !important;
+    background: var(--glass-platter) !important;
+    box-shadow: none !important;
+    padding: 12px 14px !important;
+    min-height: 58px !important;
+    position: relative !important;
+    transform: none !important;
+  }
+
+  body.agy-ios-mobile #accountList .account-item:first-child {
+    border-top: 0.5px solid var(--glass-platter-border) !important;
+    border-top-left-radius: 18px !important;
+    border-top-right-radius: 18px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  }
+
+  body.agy-ios-mobile #accountList .account-item:last-child {
+    border-bottom: 0.5px solid var(--glass-platter-border) !important;
+    border-bottom-left-radius: 18px !important;
+    border-bottom-right-radius: 18px !important;
+  }
+
+  body.agy-ios-mobile #accountList .account-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 0;
+    bottom: 0;
+    height: 0.5px;
+    background: var(--ios-sep);
+    pointer-events: none;
+  }
+
+  body.agy-ios-mobile #accountList .account-item.active {
+    background: var(--glass-platter-active) !important;
+    box-shadow: inset 3px 0 0 var(--ios-tint) !important;
+  }
+
+  body.agy-ios-mobile #accountList .account-email {
+    color: var(--ios-label) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  body.agy-ios-mobile #accountList .account-meta-row,
+  body.agy-ios-mobile #accountList .account-created-at {
+    color: var(--ios-label-2) !important;
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  body.agy-ios-mobile #accountList .account-menu-trigger {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 999px !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--ios-tint) !important;
+  }
+
+  body.agy-ios-mobile #accountList .account-item:has(.agy-quick-copy-pill) {
+    grid-template-columns: 18px minmax(0, 1fr) auto 34px !important;
+  }
+
+  .agy-quick-copy-pill {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 0.5px solid var(--glass-chrome-border);
+    background: var(--ios-tint-soft);
+    color: var(--ios-tint);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .agy-otp-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 25px;
+    padding: 0 10px;
+    margin-top: 6px;
+    width: fit-content;
+    border-radius: 999px;
+    border: none;
+    background: var(--ios-tint);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Inbox List (#emailListPanel) & Reader (#emailDetailPanel)
+     ------------------------------------------------------------------------ */
+  body.agy-ios-mobile .email-list-panel {
+    background: transparent !important;
+    border: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+  }
+
+  body.agy-ios-mobile .email-list-panel.hidden {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile .email-list-header {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 16px 8px !important;
+  }
+
+  /* Transform #folderTabs into iOS Sliding Glass Segmented Control */
+  body.agy-ios-mobile #folderTabs {
+    background: var(--glass-field) !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 3px !important;
+    gap: 4px !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  body.agy-ios-mobile[data-agy-temp-active="1"] #folderTabs {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile #folderTabs .folder-tab {
+    height: 30px !important;
+    min-height: 30px !important;
+    border: none !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    color: var(--ios-label-2) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    padding: 0 8px !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+  }
+
+  body.agy-ios-mobile #folderTabs .folder-tab.active {
+    background: var(--glass-seg-pill) !important;
+    box-shadow: var(--glass-seg-shadow) !important;
+    color: var(--ios-label) !important;
+    font-weight: 600 !important;
+  }
+
+  body.agy-ios-mobile #emailList {
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    padding: 2px 16px 106px !important;
+    background: transparent !important;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 86px), rgba(0, 0, 0, 0.34) calc(100% - 34px), rgba(0, 0, 0, 0.05) 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 86px), rgba(0, 0, 0, 0.34) calc(100% - 34px), rgba(0, 0, 0, 0.05) 100%);
+  }
+
+  body.agy-ios-mobile #emailList .email-checkbox-wrapper {
+    min-width: 24px !important;
+    min-height: 28px !important;
+    margin: -4px 0 -4px -4px !important;
+    padding: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  body.agy-ios-mobile #emailList .email-checkbox,
+  body.agy-ios-mobile #accountList .account-select-checkbox {
+    width: 18px !important;
+    height: 18px !important;
+    accent-color: var(--ios-tint) !important;
+  }
+
+  /* Hide dead message checkboxes on Temp Mail / Catch-All inboxes where upstream disables message batch bar */
+  body.agy-ios-mobile[data-agy-temp-active="1"] #emailList .email-checkbox-wrapper {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile[data-agy-temp-active="1"] #emailList .email-item {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body.agy-ios-mobile #emailList .email-item {
+    margin: 0 !important;
+    border: none !important;
+    border-left: 0.5px solid var(--glass-platter-border) !important;
+    border-right: 0.5px solid var(--glass-platter-border) !important;
+    border-radius: 0 !important;
+    background: var(--glass-platter) !important;
+    box-shadow: none !important;
+    padding: 12px 14px !important;
+    position: relative !important;
+    transform: none !important;
+  }
+
+  body.agy-ios-mobile #emailList .email-item:first-child {
+    border-top: 0.5px solid var(--glass-platter-border) !important;
+    border-top-left-radius: 18px !important;
+    border-top-right-radius: 18px !important;
+  }
+
+  body.agy-ios-mobile #emailList .email-item:last-child {
+    border-bottom: 0.5px solid var(--glass-platter-border) !important;
+    border-bottom-left-radius: 18px !important;
+    border-bottom-right-radius: 18px !important;
+  }
+
+  body.agy-ios-mobile #emailList .email-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 0;
+    bottom: 0;
+    height: 0.5px;
+    background: var(--ios-sep);
+    pointer-events: none;
+  }
+
+  body.agy-ios-mobile #emailList .email-from,
+  body.agy-ios-mobile #emailList .email-sender,
+  body.agy-ios-mobile #emailList .email-subject {
+    color: var(--ios-label) !important;
+  }
+
+  body.agy-ios-mobile #emailList .email-item.unread .email-from,
+  body.agy-ios-mobile #emailList .email-item.unread .email-subject {
+    color: var(--ios-label) !important;
+    font-weight: 700 !important;
+  }
+
+  body.agy-ios-mobile #emailList .email-unread-dot {
+    background-color: var(--ios-tint) !important;
+  }
+
+  body.agy-ios-mobile #emailList .email-preview,
+  body.agy-ios-mobile #emailList .email-recipient,
+  body.agy-ios-mobile #emailList .email-date,
+  body.agy-ios-mobile #emailList .email-time {
+    color: var(--ios-label-2) !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Empty States inside frosted platters */
+  body.agy-ios-mobile .empty-state {
+    background: var(--glass-platter) !important;
+    border: 0.5px solid var(--glass-platter-border) !important;
+    box-shadow: var(--glass-platter-shadow) !important;
+    border-radius: 18px !important;
+    padding: 36px 20px !important;
+    color: var(--ios-label-2) !important;
+  }
+
+  body.agy-ios-mobile .empty-state-text {
+    color: var(--ios-label-2) !important;
+  }
+
+  /* Email Reader Detail Panel (neutralize editorial.css 40px padding!) */
+  body.agy-ios-mobile .email-detail-panel {
+    background: transparent !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
+    flex-direction: column !important;
+  }
+
+  body.agy-ios-mobile .email-detail-toolbar {
+    background: transparent !important;
+    border-bottom: none !important;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 8px !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+  }
+
+  body.agy-ios-mobile .email-detail-toolbar .toggle-list-btn {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile .email-detail-toolbar .email-detail-action-btn,
+  body.agy-ios-mobile .email-detail-toolbar .email-trust-toggle {
+    background: var(--glass-chrome) !important;
+    backdrop-filter: saturate(190%) blur(20px) !important;
+    -webkit-backdrop-filter: saturate(190%) blur(20px) !important;
+    border: 0.5px solid var(--glass-chrome-border) !important;
+    border-radius: 999px !important;
+    color: var(--ios-tint) !important;
+    min-height: 36px !important;
+    padding: 0 12px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.agy-ios-mobile .email-detail-toolbar .email-detail-action-btn--delete {
+    color: var(--ios-destructive) !important;
+  }
+
+  body.agy-ios-mobile #emailDetail {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    padding: 2px 12px 108px !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  body.agy-ios-mobile .email-detail-header {
+    display: block !important;
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: var(--glass-platter) !important;
+    border: 0.5px solid var(--glass-platter-border) !important;
+    box-shadow: var(--glass-platter-shadow) !important;
+    border-radius: 18px !important;
+    padding: 15px 16px !important;
+    margin-bottom: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  body.agy-ios-mobile .email-detail-subject {
+    font-size: 17.5px !important;
+    line-height: 1.32 !important;
+    letter-spacing: -0.015em !important;
+    color: var(--ios-label) !important;
+    margin-bottom: 10px !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  body.agy-ios-mobile .email-detail-meta,
+  body.agy-ios-mobile .email-detail-meta-label,
+  body.agy-ios-mobile .email-detail-meta-inline {
+    color: var(--ios-label-2) !important;
+    font-size: 12.5px !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  body.agy-ios-mobile .email-detail-meta-inline__from {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  body.agy-ios-mobile .email-detail-meta-value {
+    color: var(--ios-label) !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  body.agy-ios-mobile .email-detail-body {
+    background: var(--reader-paper) !important;
+    border: 0.5px solid var(--glass-platter-border) !important;
+    box-shadow: var(--glass-platter-shadow) !important;
+    border-radius: 18px !important;
+    padding: 14px !important;
+    color: var(--ios-label) !important;
+    font-size: 14.5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: clip !important;
+    overscroll-behavior: auto !important;
+    flex: 0 0 auto !important;
+  }
+
+  body.agy-ios-mobile .email-detail-body .email-body-text {
+    color: var(--ios-label) !important;
+    font-size: 14.5px !important;
+    line-height: 1.62 !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    max-width: 100% !important;
+  }
+
+  body.agy-ios-mobile .email-detail-body iframe,
+  body.agy-ios-mobile #emailBodyFrame {
+    min-height: 120px !important;
+    border-radius: 12px !important;
+    display: block !important;
+    border: none !important;
+  }
+
+  .agy-iframe-fit-box {
+    width: 100%;
+    max-width: 100%;
+    overflow: clip;
+    position: relative;
+    border-radius: 12px;
+  }
+
+  body.agy-ios-mobile .fullscreen-email-content {
+    padding: 12px !important;
+    overflow-x: hidden !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Unified Liquid Glass Batch Selection Dock (#batchActionBar & #emailBatchActionBar)
+     ------------------------------------------------------------------------ */
+  body.agy-ios-mobile[data-agy-tab="accounts"]:has(#accountPanel.batch-toolbar-active) #agyMobileDock,
+  body.agy-ios-mobile[data-agy-tab="tempmail"]:has(#accountPanel.batch-toolbar-active) #agyMobileDock,
+  body.agy-ios-mobile[data-agy-tab="inbox"]:has(#emailListPanel.batch-toolbar-active:not(.hidden)) #agyMobileDock {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile #emailListPanel.batch-toolbar-active #emailList {
+    padding-bottom: 182px !important;
+  }
+
+  body.agy-ios-mobile #accountPanel.batch-toolbar-active #accountList {
+    padding-bottom: 210px !important;
+  }
+
+  body.agy-ios-mobile #accountPanel.batch-toolbar-active #batchActionBar,
+  body.agy-ios-mobile #emailListPanel.batch-toolbar-active #emailBatchActionBar {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    z-index: 1350 !important;
+    background: var(--glass-sheet) !important;
+    backdrop-filter: saturate(200%) blur(28px) !important;
+    -webkit-backdrop-filter: saturate(200%) blur(28px) !important;
+    border: 0.5px solid var(--glass-chrome-border) !important;
+    box-shadow: var(--glass-chrome-shadow) !important;
+    border-radius: 22px !important;
+    padding: 12px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  body.agy-ios-mobile .batch-action-bar__summary {
+    width: 100% !important;
+    min-height: 22px !important;
+    padding: 0 2px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+  }
+
+  body.agy-ios-mobile .batch-action-bar__summary::before {
+    width: 8px !important;
+    height: 8px !important;
+    margin-right: 2px !important;
+    background: var(--ios-tint) !important;
+    box-shadow: 0 0 0 4px var(--ios-tint-soft) !important;
+  }
+
+  body.agy-ios-mobile .batch-selection-count {
+    color: var(--ios-label) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  body.agy-ios-mobile .batch-action-group {
+    display: contents !important;
+  }
+
+  body.agy-ios-mobile .batch-btn-divider {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile[data-agy-temp-active="1"] #batchEnableAccountsBtn,
+  body.agy-ios-mobile[data-agy-temp-active="1"] #batchDisableAccountsBtn {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile #emailBatchActionBar .batch-action-bar__controls {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  body.agy-ios-mobile #batchActionBar .batch-action-bar__controls {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    width: 100% !important;
+    max-height: 158px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    justify-content: flex-start !important;
+  }
+
+  body.agy-ios-mobile #batchActionBar .batch-btn,
+  body.agy-ios-mobile #emailBatchActionBar .batch-btn {
+    border-radius: 999px !important;
+    min-height: 38px !important;
+    padding: 0 12px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    flex: 1 1 auto !important;
+    transform: none !important;
+  }
+
+  body.agy-ios-mobile .batch-btn-secondary,
+  body.agy-ios-mobile .batch-btn-neutral {
+    background: rgba(255, 255, 255, 0.90) !important;
+    border: 0.5px solid rgba(15, 23, 42, 0.14) !important;
+    color: var(--ios-label) !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  }
+
+  html[data-agy-theme="dark"] body.agy-ios-mobile .batch-btn-secondary,
+  html[data-agy-theme="dark"] body.agy-ios-mobile .batch-btn-neutral {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 0.5px solid rgba(255, 255, 255, 0.16) !important;
+    color: var(--ios-label) !important;
+    box-shadow: none !important;
+  }
+
+  body.agy-ios-mobile .batch-btn-accent,
+  body.agy-ios-mobile .batch-btn-info {
+    background: rgba(0, 122, 255, 0.13) !important;
+    border: 0.5px solid rgba(0, 122, 255, 0.25) !important;
+    color: #0055CC !important;
+    box-shadow: none !important;
+  }
+
+  html[data-agy-theme="dark"] body.agy-ios-mobile .batch-btn-accent,
+  html[data-agy-theme="dark"] body.agy-ios-mobile .batch-btn-info {
+    background: rgba(10, 132, 255, 0.20) !important;
+    border: 0.5px solid rgba(10, 132, 255, 0.35) !important;
+    color: #6BB6FF !important;
+  }
+
+  body.agy-ios-mobile .batch-btn-primary {
+    background: #0066DB !important;
+    border: 0.5px solid #005AC2 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(0, 102, 219, 0.26) !important;
+  }
+
+  html[data-agy-theme="dark"] body.agy-ios-mobile .batch-btn-primary {
+    background: #0A7AFF !important;
+    border: 0.5px solid rgba(255, 255, 255, 0.22) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(10, 122, 255, 0.34) !important;
+  }
+
+  body.agy-ios-mobile .batch-btn-danger,
+  body.agy-ios-mobile #batchActionBar .batch-btn.danger,
+  body.agy-ios-mobile #emailBatchActionBar .batch-btn.danger {
+    background: rgba(255, 59, 48, 0.13) !important;
+    border: 0.5px solid rgba(255, 59, 48, 0.28) !important;
+    color: #C91C14 !important;
+    box-shadow: none !important;
+  }
+
+  html[data-agy-theme="dark"] body.agy-ios-mobile .batch-btn-danger,
+  html[data-agy-theme="dark"] body.agy-ios-mobile #batchActionBar .batch-btn.danger,
+  html[data-agy-theme="dark"] body.agy-ios-mobile #emailBatchActionBar .batch-btn.danger {
+    background: rgba(255, 69, 58, 0.22) !important;
+    border: 0.5px solid rgba(255, 69, 58, 0.36) !important;
+    color: #FF7B73 !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Settings Pane (#agySettingsPane — iOS Settings Inset-Grouped Lists)
+     ------------------------------------------------------------------------ */
+  #agySettingsPane {
+    display: none;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  body.agy-ios-mobile[data-agy-tab="settings"] #agySettingsPane {
+    display: flex !important;
+  }
+
+  .agy-settings-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 4px 16px 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .agy-settings-group-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ios-label-2);
+    padding: 0 12px 4px;
+  }
+
+  .agy-ios-row {
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    color: var(--ios-label);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .agy-ios-row:active {
+    background: var(--glass-platter-active);
+  }
+
+  .agy-ios-row:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 52px;
+    right: 0;
+    bottom: 0;
+    height: 0.5px;
+    background: var(--ios-sep);
+  }
+
+  .agy-row-icon {
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ios-tint-soft);
+    color: var(--ios-tint);
+    flex-shrink: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Floating 4-Tab Liquid Glass Capsule Dock (#agyMobileDock)
+     ------------------------------------------------------------------------ */
+  #agyMobileDock {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    height: 58px;
+    z-index: 1200;
+    border-radius: 999px;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    align-items: center;
+  }
+
+  .agy-dock-tab {
+    height: 100%;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ios-label-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 0 2px;
+    transition: background 150ms ease, color 150ms ease;
+  }
+
+  .agy-dock-tab.is-active {
+    background: var(--glass-seg-pill);
+    box-shadow: var(--glass-seg-shadow);
+    color: var(--ios-tint);
+  }
+
+  .agy-dock-tab span {
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  /* ------------------------------------------------------------------------
+     11. iOS Frosted Bottom Sheets (Custom + Native Modals)
+     ------------------------------------------------------------------------ */
+  .agy-sheet-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+    background: var(--glass-scrim);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .agy-sheet-scrim.is-open {
+    display: flex;
+  }
+
+  .agy-sheet-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px 28px 0 0;
+    border-top: 0.5px solid var(--glass-chrome-border);
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
+    padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    max-height: 90dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .agy-sheet-panel > .agy-glass-fx {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--glass-sheet);
+    backdrop-filter: saturate(200%) blur(32px);
+    -webkit-backdrop-filter: saturate(200%) blur(32px);
+  }
+
+  .agy-sheet-panel > *:not(.agy-glass-fx) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .agy-sheet-grabber {
+    width: 36px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--ios-label);
+    opacity: 0.28;
+    margin: 0 auto;
+  }
+
+  .agy-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 11px;
+    border: 0.5px solid transparent;
+    background: var(--glass-field);
+    color: var(--ios-label);
+    font-size: 16px;
+  }
+
+  .agy-input:focus {
+    outline: none;
+    border-color: var(--ios-tint);
+  }
+
+  /* Native app modals upgraded into iOS Frosted Bottom Sheets */
+  body.agy-ios-mobile .modal.show {
+    align-items: flex-end !important;
+    padding: 0 !important;
+    z-index: 2200 !important;
+    background: var(--glass-scrim) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+
+  body.agy-ios-mobile .modal.show .modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92dvh !important;
+    margin: 0 !important;
+    border-radius: 26px 26px 0 0 !important;
+    border: none !important;
+    border-top: 0.5px solid var(--glass-chrome-border) !important;
+    background: var(--glass-sheet) !important;
+    backdrop-filter: saturate(190%) blur(28px) !important;
+    -webkit-backdrop-filter: saturate(190%) blur(28px) !important;
+    color: var(--ios-label) !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+
+  body.agy-ios-mobile .modal-header,
+  body.agy-ios-mobile .modal-footer {
+    background: transparent !important;
+    border-color: var(--ios-sep) !important;
+    padding: 14px 18px !important;
+  }
+
+  body.agy-ios-mobile .modal-content h3,
+  body.agy-ios-mobile .modal-content h4,
+  body.agy-ios-mobile .modal-content .form-label {
+    color: var(--ios-label) !important;
+  }
+
+  body.agy-ios-mobile .modal-content .form-input,
+  body.agy-ios-mobile .modal-content select,
+  body.agy-ios-mobile .modal-content textarea {
+    font-size: 16px !important;
+    border-radius: 12px !important;
+    background: var(--glass-field) !important;
+    color: var(--ios-label) !important;
+    border-color: var(--ios-sep) !important;
+  }
+
+  body.agy-ios-mobile .modal-content .btn-primary {
+    background: var(--ios-tint) !important;
+    border-color: var(--ios-tint) !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+  }
+
+  /* Mobile #settingsModal ("Pengaturan Sistem") — Sticky Horizontal Pill Tabs & Compact Footer */
+  body.agy-ios-mobile #settingsModal .modal-header {
+    padding: 14px 16px 12px !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .settings-modal-body {
+    padding: 0 16px 16px !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .settings-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .settings-sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 8 !important;
+    margin: 0 -16px !important;
+    padding: 10px 16px 9px !important;
+    background: var(--glass-sheet) !important;
+    backdrop-filter: saturate(190%) blur(22px) !important;
+    -webkit-backdrop-filter: saturate(190%) blur(22px) !important;
+    border-bottom: 0.5px solid var(--ios-sep) !important;
+    display: block !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .settings-sidebar-card {
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .settings-sidebar-list {
+    margin: 0 !important;
+    padding: 1px 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 7px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .settings-sidebar-list li {
+    flex-shrink: 0 !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .settings-sidebar-link {
+    width: auto !important;
+    height: 34px !important;
+    padding: 0 12px !important;
+    border-radius: 999px !important;
+    background: var(--glass-field) !important;
+    border: 0.5px solid var(--ios-sep) !important;
+    white-space: nowrap !important;
+    gap: 6px !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .settings-sidebar-link.is-active {
+    background: var(--ios-tint) !important;
+    border-color: var(--ios-tint) !important;
+    color: #ffffff !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .form-input,
+  body.agy-ios-mobile #settingsModal .form-select,
+  body.agy-ios-mobile #settingsModal select {
+    font-size: 16px !important;
+    height: 44px !important;
+  }
+
+  body.agy-ios-mobile .agy-settings-api-bridge {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.agy-ios-mobile #settingsModal .cloudflare-channel-row,
+  body.agy-ios-mobile #settingsModal .skin-card {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    padding: 12px 13px !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .cloudflare-channel-actions,
+  body.agy-ios-mobile #settingsModal .skin-card__actions {
+    justify-content: flex-start !important;
+    gap: 8px !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .modal-footer {
+    display: grid !important;
+    grid-template-columns: 1fr 1.35fr !important;
+    gap: 10px !important;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.agy-ios-mobile #settingsModal .modal-footer .btn {
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 14px !important;
+    border-radius: 13px !important;
+    font-size: 14px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Full-screen management subpages (Forwarding & Token Strategy) */
+  body.agy-ios-mobile .forwarding-page:not([hidden]),
+  body.agy-ios-mobile .forwarding-management-view:not([hidden]),
+  body.agy-ios-mobile #forwardingManagementView:not([hidden]),
+  body.agy-ios-mobile .refresh-strategy-page:not([hidden]),
+  body.agy-ios-mobile .refresh-strategy-view:not([hidden]),
+  body.agy-ios-mobile #refreshStrategyManagementView:not([hidden]) {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2150 !important;
+    background: var(--ios-canvas) !important;
+    background-color: var(--ios-canvas-solid) !important;
+    color: var(--ios-label) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(36px + env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box !important;
+  }
+
+  body.agy-ios-mobile .forwarding-page-head,
+  body.agy-ios-mobile .refresh-strategy-page-head,
+  body.agy-ios-mobile .forwarding-section-head,
+  body.agy-ios-mobile .forwarding-rule-selection-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  body.agy-ios-mobile .forwarding-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body.agy-ios-mobile .forwarding-tabs > button {
+    min-width: 0 !important;
+    width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    justify-content: center !important;
+  }
+
+  body.agy-ios-mobile .forwarding-rule-filters,
+  body.agy-ios-mobile .forward-grid,
+  body.agy-ios-mobile .refresh-strategy-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  body.agy-ios-mobile #forwardingManagementView .settings-action-row,
+  body.agy-ios-mobile #refreshStrategyManagementView .settings-action-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  body.agy-ios-mobile .refresh-strategy-panel,
+  body.agy-ios-mobile #forwardingManagementView section[data-forward-panel]:not([hidden]),
+  body.agy-ios-mobile .forwarding-editor:not([hidden]) {
+    background: var(--glass-platter) !important;
+    border: 0.5px solid var(--glass-platter-border) !important;
+    border-radius: 18px !important;
+    padding: 14px !important;
+    margin-top: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  body.agy-ios-mobile .refresh-strategy-subpanel {
+    margin-top: 14px !important;
+    padding-top: 12px !important;
+    border-top: 0.5px solid var(--ios-sep) !important;
+  }
+
+  body.agy-ios-mobile .refresh-strategy-option {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding: 10px 0 !important;
+  }
+
+  body.agy-ios-mobile .refresh-strategy-option input[type="radio"] {
+    margin-top: 3px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.agy-ios-mobile .refresh-strategy-option > span {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+  }
+
+  /* Share Management & Outlook Upload Modals — Mobile Filter & Stacked Card Tables */
+  body.agy-ios-mobile #emailShareManagementModal .share-toolbar-container {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    border-radius: 14px !important;
+    background: var(--glass-platter) !important;
+    border: 0.5px solid var(--glass-platter-border) !important;
+  }
+
+  body.agy-ios-mobile #emailShareManagementModal .share-toolbar-filters {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  body.agy-ios-mobile #emailShareManagementModal #shareFilterEmail,
+  body.agy-ios-mobile #emailShareManagementModal #shareFilterStatus {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    box-sizing: border-box !important;
+  }
+
+  body.agy-ios-mobile #emailShareManagementModal .share-toolbar-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  body.agy-ios-mobile #emailShareManagementModal .share-toolbar-actions > .btn {
+    flex: 1 1 auto !important;
+    justify-content: center !important;
+  }
+
+  body.agy-ios-mobile .forwarding-table-wrap,
+  body.agy-ios-mobile #emailShareManagementModal .share-table-wrap,
+  body.agy-ios-mobile #outlookUploadAccountsModal .upload-accounts-table-wrap {
+    overflow-x: hidden !important;
+    border: none !important;
+    background: transparent !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  body.agy-ios-mobile table.forwarding-table,
+  body.agy-ios-mobile #emailShareManagementModal table.share-table,
+  body.agy-ios-mobile #outlookUploadAccountsModal table.upload-accounts-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body.agy-ios-mobile table.forwarding-table thead,
+  body.agy-ios-mobile #emailShareManagementModal table.share-table thead,
+  body.agy-ios-mobile #outlookUploadAccountsModal table.upload-accounts-table thead {
+    display: none !important;
+  }
+
+  body.agy-ios-mobile table.forwarding-table tbody,
+  body.agy-ios-mobile #emailShareManagementModal table.share-table tbody,
+  body.agy-ios-mobile #outlookUploadAccountsModal table.upload-accounts-table tbody {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  body.agy-ios-mobile table.forwarding-table tbody tr,
+  body.agy-ios-mobile #emailShareManagementModal table.share-table tbody tr,
+  body.agy-ios-mobile #outlookUploadAccountsModal table.upload-accounts-table tbody tr {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 12px 14px !important;
+    border-radius: 15px !important;
+    background: var(--glass-platter) !important;
+    border: 0.5px solid var(--glass-platter-border) !important;
+  }
+
+  body.agy-ios-mobile table.forwarding-table tbody td,
+  body.agy-ios-mobile #emailShareManagementModal table.share-table tbody td,
+  body.agy-ios-mobile #outlookUploadAccountsModal table.upload-accounts-table tbody td {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 2px 0 !important;
+    border: none !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+  }
+
+  body.agy-ios-mobile #emailShareManagementModal .share-url-container {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  body.agy-ios-mobile #refreshModal .modal-body,
+  body.agy-ios-mobile #refreshModal .refresh-snapshot-grid,
+  body.agy-ios-mobile #refreshModal .refresh-snapshot-card,
+  body.agy-ios-mobile #refreshModal .refresh-toolbar,
+  body.agy-ios-mobile #refreshModal .refresh-toolbar__search,
+  body.agy-ios-mobile #refreshModal .refresh-toolbar__filters,
+  body.agy-ios-mobile #refreshModal #refreshSearchInput {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body.agy-ios-mobile #refreshModal .refresh-snapshot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  body.agy-ios-mobile .toast {
+    top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+    border-radius: 999px !important;
+    background: var(--glass-chrome) !important;
+    backdrop-filter: saturate(200%) blur(24px) !important;
+    -webkit-backdrop-filter: saturate(200%) blur(24px) !important;
+    color: var(--ios-label) !important;
+    border: 0.5px solid var(--glass-chrome-border) !important;
+    box-shadow: var(--glass-chrome-shadow) !important;
+    z-index: 2500 !important;
+  }
+}
