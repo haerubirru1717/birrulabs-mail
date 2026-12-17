@@ -53,6 +53,24 @@ Antarmuka web email multi-akun & Temp Mail bergaya **Apple Liquid Glass** berbah
    ```
 4. Secara bawaan layanan mendengarkan di `127.0.0.1:5001` (siap diteruskan melalui Cloudflare Tunnel / Nginx / Caddy). Data persisten tersimpan di `./data/outlook_accounts.db`.
 
+## Cara Menambahkan Domain Temp Mail (Cloudflare)
+
+Birrulabs Mail mendukung satu atau banyak domain pribadi melalui **Cloudflare Email Routing + Cloudflare Temp Email Worker** (misalnya [`dreamhunter2333/cloudflare_temp_email`](https://github.com/dreamhunter2333/cloudflare_temp_email)).
+
+### 1. Pengaturan di Cloudflare (Sekali per Domain Baru)
+1. Pastikan domain baru sudah memakai DNS Cloudflare.
+2. Buka dashboard Cloudflare untuk domain tersebut → **Email → Email Routing** → aktifkan Email Routing.
+3. Pada bagian **Routing Rules → Catch-All Address**, ubah aksi menjadi **Send to a Worker** dan pilih Worker Cloudflare Temp Email Anda.
+4. Tambahkan nama domain baru ke variabel `DOMAINS` pada konfigurasi Worker (`wrangler.toml` atau *Environment Variables* di Cloudflare Workers) lalu *deploy* ulang Worker.
+
+### 2. Pengaturan di Web UI Birrulabs Mail
+1. Buka **Setelan → Pengaturan Sistem → tab `Cloudflare`**.
+2. Pilih salah satu:
+   - **Menambah domain ke Worker yang sudah ada:** Klik **Edit** pada kanal Cloudflare yang aktif → tambahkan domain baru pada kolom **Daftar Domain Email** (pisahkan dengan koma, mis. `domainlama.com, domainbaru.com`) → klik **Simpan**.
+   - **Menghubungkan Worker Cloudflare baru:** Isi **Nama Kanal**, **Domain Worker**, **Daftar Domain Email**, dan **Sandi Admin** (sesuai `ADMIN_PASSWORD` Worker) → aktifkan → klik **Simpan**.
+
+Setelah tersimpan, domain baru otomatis muncul di menu **`+ Buat Baru` → Domain Sendiri**, filter domain pada tab **Temp Mail**, serta endpoint REST API `GET /api/v1/tempmail/domains`.
+
 ## Lisensi & Kredit
 
 Proyek ini merupakan lapisan kustomisasi (*overlay*) di atas image dasar [`assast/outlookEmail`](https://github.com/assast/outlookEmail). Seluruh kredit inti *backend* Outlook/IMAP/Forwarding milik pengembang repositori asli.
