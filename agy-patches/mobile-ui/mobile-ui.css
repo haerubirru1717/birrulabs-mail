@@ -50,6 +50,16 @@
   --glass-scrim: rgba(10, 15, 28, 0.38);
   --reader-paper: rgba(255, 255, 255, 0.92);
 
+  /* Liquid Glass (xenitV1/liquid-glass-skill) bevel rim, sheen & motion */
+  --glass-thick: rgba(252, 252, 254, 0.94);
+  --glass-blur: saturate(185%) blur(26px);
+  --glass-sheen: 0.30;
+  --glass-rim-1: rgba(255, 255, 255, 0.94);
+  --glass-rim-2: rgba(255, 255, 255, 0.18);
+  --glass-rim-3: rgba(255, 255, 255, 0.58);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+
   /* Bridge legacy --skin-* & email-share --bg-* variables to Liquid Glass */
   --skin-app-bg: #eaf0fa !important;
   --skin-surface: rgba(255, 255, 255, 0.82) !important;
@@ -113,6 +123,13 @@ html[data-theme="dark"] {
   --glass-sheet: rgba(19, 24, 35, 0.91);
   --glass-scrim: rgba(0, 0, 0, 0.62);
   --reader-paper: rgba(22, 27, 38, 0.88);
+
+  /* Liquid Glass (xenitV1/liquid-glass-skill) dark rim & sheen */
+  --glass-thick: rgba(24, 29, 40, 0.95);
+  --glass-sheen: 0.14;
+  --glass-rim-1: rgba(255, 255, 255, 0.40);
+  --glass-rim-2: rgba(255, 255, 255, 0.06);
+  --glass-rim-3: rgba(255, 255, 255, 0.22);
 
   --skin-app-bg: #070b14 !important;
   --skin-surface: rgba(26, 31, 44, 0.82) !important;
@@ -214,6 +231,7 @@ a[href*="github.com/assast/outlookEmail"],
 
 .agy-glass-chrome {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   border: 0.5px solid var(--glass-chrome-border);
   box-shadow: var(--glass-chrome-shadow);
@@ -224,9 +242,38 @@ a[href*="github.com/assast/outlookEmail"],
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  border-radius: inherit;
   background: var(--glass-chrome);
-  backdrop-filter: saturate(200%) blur(24px);
-  -webkit-backdrop-filter: saturate(200%) blur(24px);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.agy-glass-chrome > .agy-glass-fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, var(--glass-sheen)) 0%,
+    rgba(255, 255, 255, calc(var(--glass-sheen) * 0.20)) 36%,
+    transparent 64%
+  );
+}
+
+.agy-glass-chrome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--glass-rim-1) 0%, var(--glass-rim-2) 45%, var(--glass-rim-3) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
 .agy-glass-chrome > *:not(.agy-glass-fx) {
@@ -235,6 +282,8 @@ a[href*="github.com/assast/outlookEmail"],
 }
 
 .agy-pill-btn {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -243,8 +292,8 @@ a[href*="github.com/assast/outlookEmail"],
   padding: 0 12px;
   border-radius: 999px;
   background: var(--glass-chrome);
-  backdrop-filter: saturate(190%) blur(20px);
-  -webkit-backdrop-filter: saturate(190%) blur(20px);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border: 0.5px solid var(--glass-chrome-border);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 8px rgba(15, 23, 42, 0.06);
   color: var(--ios-label);
@@ -253,12 +302,25 @@ a[href*="github.com/assast/outlookEmail"],
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
-  transition: transform 120ms ease, opacity 120ms ease;
+  transition: transform 140ms var(--ease-spring), opacity 120ms var(--ease-out), background 180ms var(--ease-out);
+}
+
+.agy-pill-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--glass-rim-1) 0%, var(--glass-rim-2) 45%, var(--glass-rim-3) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
 .agy-pill-btn:active {
-  transform: scale(0.96);
-  opacity: 0.86;
+  transform: scale(0.94);
+  opacity: 0.88;
 }
 
 .agy-icon-pill {
@@ -3733,11 +3795,106 @@ html[data-agy-theme="dark"] .refresh-strategy-page [style*="background"] {
     bottom: auto !important;
     border-radius: 999px !important;
     background: var(--glass-chrome) !important;
-    backdrop-filter: saturate(200%) blur(24px) !important;
-    -webkit-backdrop-filter: saturate(200%) blur(24px) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
     color: var(--ios-label) !important;
     border: 0.5px solid var(--glass-chrome-border) !important;
     box-shadow: var(--glass-chrome-shadow) !important;
     z-index: 2500 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. iOS 26 Liquid Glass Rim Light, Sheen & Accessibility Fallbacks
+       Inspired by xenitV1/liquid-glass-skill (Option A — pure CSS, 60fps)
+   -------------------------------------------------------------------------- */
+.agy-sheet-panel > .agy-glass-fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, calc(var(--glass-sheen) * 0.85)) 0%,
+    rgba(255, 255, 255, calc(var(--glass-sheen) * 0.14)) 28%,
+    transparent 56%
+  );
+}
+
+.agy-sheet-panel::before,
+#settingsModal .settings-modal-content::before,
+.toast::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--glass-rim-1) 0%, var(--glass-rim-2) 45%, var(--glass-rim-3) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+#settingsModal .settings-modal-content {
+  position: relative;
+  isolation: isolate;
+}
+
+.toast {
+  isolation: isolate;
+}
+
+.agy-dock-tab {
+  transition:
+    background 180ms var(--ease-spring),
+    color 160ms var(--ease-out),
+    transform 130ms var(--ease-spring),
+    box-shadow 180ms var(--ease-out);
+}
+
+.agy-dock-tab:active {
+  transform: scale(0.93);
+}
+
+.agy-dock-tab.is-active {
+  box-shadow:
+    var(--glass-seg-shadow),
+    inset 0 0.5px 0 var(--glass-rim-1);
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .agy-glass-chrome > .agy-glass-fx,
+  .agy-sheet-panel > .agy-glass-fx,
+  .agy-pill-btn,
+  .toast {
+    background: var(--glass-thick) !important;
+  }
+}
+
+/* Accessibility: Reduced Transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .agy-glass-chrome > .agy-glass-fx,
+  .agy-sheet-panel > .agy-glass-fx,
+  .agy-pill-btn,
+  .toast {
+    background: var(--glass-thick) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .agy-glass-chrome > .agy-glass-fx::after,
+  .agy-sheet-panel > .agy-glass-fx::after {
+    display: none !important;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .agy-pill-btn,
+  .agy-dock-tab {
+    transition: none !important;
   }
 }
