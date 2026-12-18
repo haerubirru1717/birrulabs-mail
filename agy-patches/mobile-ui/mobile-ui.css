@@ -4029,9 +4029,64 @@ body.agy-ios-mobile #folderTabs .folder-tab.active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #folderTabs .agy-folder-thumb {
+  #folderTabs .agy-folder-thumb,
+  #agyMobileDock > .agy-dock-thumb {
     transition: none !important;
   }
+}
+
+/* Smooth Sliding Liquid Glass Thumb for #agyMobileDock (Akun / Temp Mail / Kotak Masuk / Setelan) */
+#agyMobileDock.has-agy-dock-thumb .agy-dock-tab.is-active,
+#agyMobileDock.has-agy-dock-thumb.is-refracting .agy-dock-tab.is-active {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#agyMobileDock > .agy-dock-thumb {
+  position: absolute !important;
+  top: 5px !important;
+  bottom: 5px !important;
+  left: 0 !important;
+  z-index: 0 !important;
+  border-radius: 999px !important;
+  pointer-events: none !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-1),
+    0 3px 12px rgba(15, 23, 42, 0.14) !important;
+  transform-origin: center center;
+  will-change: transform, width;
+  transition:
+    transform 320ms var(--ease-spring),
+    width 320ms var(--ease-spring),
+    opacity 180ms var(--ease-out) !important;
+}
+
+#agyMobileDock > .agy-dock-thumb.is-stretching {
+  transform: var(--agy-thumb-tx, translateX(0px)) scaleX(1.045) scaleY(0.96) !important;
+}
+
+html[data-agy-theme="dark"] #agyMobileDock > .agy-dock-thumb,
+html[data-theme="dark"] #agyMobileDock > .agy-dock-thumb {
+  background: rgba(255, 255, 255, 0.20) !important;
+  box-shadow:
+    inset 0 0.5px 0 var(--glass-rim-1),
+    0 4px 16px rgba(0, 0, 0, 0.38) !important;
+}
+
+#agyMobileDock > .agy-dock-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 0.85px;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--glass-rim-1) 0%, var(--glass-rim-2) 50%, var(--glass-rim-3) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
 /* Accessibility fallback for #folderTabs */

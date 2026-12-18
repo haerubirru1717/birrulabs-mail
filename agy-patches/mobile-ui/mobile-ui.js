@@ -4550,84 +4550,113 @@
 })();
 
 /* ==========================================================================
-   Smooth Sliding Liquid Glass Thumb for #folderTabs (Semua/Kotak Masuk/Spam)
+   Smooth Sliding Liquid Glass Thumb for #folderTabs & #agyMobileDock
    ========================================================================== */
 (function () {
   'use strict';
-  let stretchTimer = null;
 
-  function syncFolderThumb(animateStretch) {
-    const container = document.getElementById('folderTabs');
-    if (!container) return;
-    const tabs = container.querySelectorAll('.folder-tab');
-    if (!tabs.length) return;
+  function setupSlidingThumb(cfg) {
+    let stretchTimer = null;
 
-    let thumb = container.querySelector('.agy-folder-thumb');
-    if (!thumb) {
-      thumb = document.createElement('div');
-      thumb.className = 'agy-folder-thumb';
-      thumb.setAttribute('aria-hidden', 'true');
-      container.insertBefore(thumb, container.firstChild);
-      container.classList.add('has-agy-thumb');
-    }
+    function sync(animateStretch) {
+      const container = document.getElementById(cfg.containerId);
+      if (!container) return;
+      const tabs = container.querySelectorAll(cfg.tabSelector);
+      if (!tabs.length) return;
 
-    const active = container.querySelector('.folder-tab.active') || tabs[0];
-    if (!active || active.offsetWidth === 0) {
-      thumb.style.opacity = '0';
-      return;
-    }
-
-    const nextLeft = active.offsetLeft;
-    const nextWidth = active.offsetWidth;
-    const prevTx = thumb.style.getPropertyValue('--agy-thumb-tx');
-    const nextTx = `translateX(${nextLeft}px)`;
-
-    thumb.style.opacity = '1';
-    thumb.style.width = `${nextWidth}px`;
-    thumb.style.setProperty('--agy-thumb-tx', nextTx);
-    thumb.style.transform = nextTx;
-
-    if (animateStretch && prevTx && prevTx !== nextTx) {
-      thumb.classList.add('is-stretching');
-      clearTimeout(stretchTimer);
-      stretchTimer = setTimeout(() => {
-        thumb.classList.remove('is-stretching');
-      }, 150);
-    }
-  }
-
-  function bindFolderThumb() {
-    const container = document.getElementById('folderTabs');
-    if (!container || container.dataset.agyThumbBound === '1') return;
-    container.dataset.agyThumbBound = '1';
-
-    container.addEventListener('click', (e) => {
-      if (e.target && e.target.closest('.folder-tab')) {
-        requestAnimationFrame(() => syncFolderThumb(true));
+      let thumb = container.querySelector(`:scope > .${cfg.thumbClass}`);
+      if (!thumb) {
+        thumb = document.createElement('div');
+        thumb.className = cfg.thumbClass;
+        thumb.setAttribute('aria-hidden', 'true');
+        const fx = container.querySelector(':scope > .agy-glass-fx');
+        if (fx && fx.nextSibling) container.insertBefore(thumb, fx.nextSibling);
+        else if (fx) container.appendChild(thumb);
+        else container.insertBefore(thumb, container.firstChild);
+        container.classList.add(cfg.hostClass);
       }
-    });
 
-    new MutationObserver((records) => {
-      const relevant = records.some((r) => !(r.target && r.target.classList && r.target.classList.contains('agy-folder-thumb')));
-      if (!relevant) return;
-      requestAnimationFrame(() => syncFolderThumb(true));
-    }).observe(container, { attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
+      const active = container.querySelector(`${cfg.tabSelector}.${cfg.activeClass}`) || tabs[0];
+      if (!active || active.offsetWidth === 0) {
+        thumb.style.opacity = '0';
+        return;
+      }
 
-    if (typeof ResizeObserver === 'function') {
-      new ResizeObserver(() => syncFolderThumb(false)).observe(container);
+      const nextLeft = active.offsetLeft;
+      const nextWidth = active.offsetWidth;
+      const prevTx = thumb.style.getPropertyValue('--agy-thumb-tx');
+      const nextTx = `translateX(${nextLeft}px)`;
+
+      thumb.style.opacity = '1';
+      thumb.style.width = `${nextWidth}px`;
+      thumb.style.setProperty('--agy-thumb-tx', nextTx);
+      thumb.style.transform = nextTx;
+
+      if (animateStretch && prevTx && prevTx !== nextTx) {
+        thumb.classList.add('is-stretching');
+        clearTimeout(stretchTimer);
+        stretchTimer = setTimeout(() => {
+          thumb.classList.remove('is-stretching');
+        }, 150);
+      }
     }
 
-    window.addEventListener('resize', () => syncFolderThumb(false), { passive: true });
-    syncFolderThumb(false);
-    setTimeout(() => syncFolderThumb(false), 200);
+    function bind() {
+      const container = document.getElementById(cfg.containerId);
+      if (!container || container.dataset[cfg.boundKey] === '1') return;
+      container.dataset[cfg.boundKey] = '1';
+
+      container.addEventListener('click', (e) => {
+        if (e.target && e.target.closest(cfg.tabSelector)) {
+          requestAnimationFrame(() => sync(true));
+        }
+      });
+
+      new MutationObserver((records) => {
+        const relevant = records.some((r) => !(r.target && r.target.classList && r.target.classList.contains(cfg.thumbClass)));
+        if (!relevant) return;
+        requestAnimationFrame(() => sync(true));
+      }).observe(container, { attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
+
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => sync(false)).observe(container);
+      }
+
+      window.addEventListener('resize', () => sync(false), { passive: true });
+      sync(false);
+      setTimeout(() => sync(false), 220);
+    }
+
+    return { bind, sync };
   }
+
+  const controllers = [
+    setupSlidingThumb({
+      containerId: 'folderTabs',
+      tabSelector: '.folder-tab',
+      activeClass: 'active',
+      thumbClass: 'agy-folder-thumb',
+      hostClass: 'has-agy-thumb',
+      boundKey: 'agyThumbBound',
+    }),
+    setupSlidingThumb({
+      containerId: 'agyMobileDock',
+      tabSelector: '.agy-dock-tab',
+      activeClass: 'is-active',
+      thumbClass: 'agy-dock-thumb',
+      hostClass: 'has-agy-dock-thumb',
+      boundKey: 'agyDockThumbBound',
+    }),
+  ];
 
   function init() {
-    bindFolderThumb();
+    controllers.forEach((c) => c.bind());
     let tries = 0;
     const iv = setInterval(() => {
-      bindFolderThumb();
-      syncFolderThumb(false);
+      controllers.forEach((c) => {
+        c.bind();
+        c.sync(false);
+      });
       if (++tries > 12) clearInterval(iv);
     }, 300);
   }
