@@ -411,12 +411,45 @@ def _install_sqlite_wal_tuning():
 _install_sqlite_wal_tuning()
 
 
+@app.route("/api/health", methods=["GET"])
+def birrulabs_health_check():
+    try:
+        db = get_db()
+        db.execute("SELECT 1").fetchone()
+        resp = jsonify({"status": "ok", "db": "ok"})
+        resp.status_code = 200
+    except Exception:
+        resp = jsonify({"status": "error", "db": "unreachable"})
+        resp.status_code = 503
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+def _install_strict_robots_txt():
+    def _birru_robots():
+        from flask import make_response
+        resp = make_response("User-agent: *\nDisallow: /\n")
+        resp.headers["Content-Type"] = "text/plain; charset=utf-8"
+        resp.headers["Cache-Control"] = "public, max-age=86400"
+        return resp
+
+    for rule in list(app.url_map.iter_rules()):
+        if rule.rule == "/robots.txt":
+            app.view_functions[rule.endpoint] = _birru_robots
+            return
+    app.add_url_rule("/robots.txt", endpoint="birrulabs_robots_txt", view_func=_birru_robots, methods=["GET"])
+
+
+_install_strict_robots_txt()
+
+
 @app.after_request
 def _harden_tempmail_v1_api_headers(response):
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    response.headers.setdefault("X-Robots-Tag", "noindex, nofollow, noarchive")
 
     proto = str(request.headers.get("X-Forwarded-Proto") or "").strip().lower()
     if request.is_secure or proto == "https":

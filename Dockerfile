@@ -20,3 +20,6 @@ RUN chmod 644 \
       /app/static/js/mobile-ui.js \
     && python3 /tmp/bake_image_patches.py \
     && rm -f /tmp/bake_image_patches.py
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=4).read()" || exit 1
