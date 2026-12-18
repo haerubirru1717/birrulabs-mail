@@ -3307,8 +3307,9 @@
       if (!el.querySelector('svg')) el.innerHTML = VECTOR_ICONS.moreDots;
     });
 
-    // 5. Strip leading decorative emojis from native modal titles (⚙️, 🔄, 🏷️, ❌, ⚠️)
-    document.querySelectorAll('.modal-header h3').forEach(h3 => {
+    // 5. Strip leading decorative emojis from native modal titles (⚙️, 🔄, 🏷️, ❌, ⚠️) once per header
+    document.querySelectorAll('.modal-header h3:not([data-agy-title-cleaned])').forEach(h3 => {
+      h3.dataset.agyTitleCleaned = '1';
       const txt = h3.textContent || '';
       const cleaned = txt.replace(/^[\s\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]+/gu, '').trim();
       if (cleaned && cleaned !== txt.trim()) {
@@ -4199,11 +4200,20 @@
     markAgyReady();
     window.addEventListener('resize', syncAdaptiveViewportLayout, { passive: true });
 
+    let syncAllChromeRaf = 0;
+    const scheduleSyncAllChrome = () => {
+      if (syncAllChromeRaf) return;
+      syncAllChromeRaf = requestAnimationFrame(() => {
+        syncAllChromeRaf = 0;
+        syncAllChrome();
+      });
+    };
+
     const accList = document.getElementById('accountList');
     if (accList) {
       new MutationObserver(() => {
         enhanceAccountRows();
-        syncAllChrome();
+        scheduleSyncAllChrome();
       }).observe(accList, { childList: true });
     }
 
@@ -4221,7 +4231,7 @@
             showToast(`Email baru masuk! Kode OTP: ${code}`, 'success');
           }
         }
-        syncAllChrome();
+        scheduleSyncAllChrome();
       }).observe(mailList, { childList: true });
     }
 
@@ -4251,7 +4261,7 @@
     const gList = document.getElementById('groupList');
     if (gList) {
       new MutationObserver(() => {
-        syncAllChrome();
+        scheduleSyncAllChrome();
       }).observe(gList, { childList: true });
     }
 

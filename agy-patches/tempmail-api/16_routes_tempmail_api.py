@@ -363,6 +363,54 @@ def _lock_upstream_version_and_updater_routes():
 _lock_upstream_version_and_updater_routes()
 
 
+def _install_sqlite_wal_tuning():
+    """Enable SQLite WAL mode and RAM-backed page cache for fast concurrent reads/writes."""
+    try:
+        from outlook_web import database as _ow_db
+    except Exception:
+        return
+    orig_connect = getattr(_ow_db, "connect_database", None)
+    if not callable(orig_connect) or getattr(orig_connect, "_birru_wal_tuned", False):
+        return
+
+    _wal_initialized = {"done": False}
+    _wal_lock = threading.RLock()
+
+    def tuned_connect_database(path, *args, **kwargs):
+        db = orig_connect(path, *args, **kwargs)
+        if not getattr(_ow_db, "is_postgres", lambda _x: False)(db):
+            try:
+                if not _wal_initialized["done"]:
+                    with _wal_lock:
+                        if not _wal_initialized["done"]:
+                            db.execute("PRAGMA journal_mode = WAL")
+                            _wal_initialized["done"] = True
+                db.execute("PRAGMA synchronous = NORMAL")
+                db.execute("PRAGMA cache_size = -16000")
+                db.execute("PRAGMA temp_store = MEMORY")
+                db.execute("PRAGMA mmap_size = 67108864")
+            except Exception:
+                pass
+        return db
+
+    tuned_connect_database._birru_wal_tuned = True
+    _ow_db.connect_database = tuned_connect_database
+    if "connect_database" in globals():
+        globals()["connect_database"] = tuned_connect_database
+
+    # Apply WAL immediately to the active DB file on boot
+    try:
+        db_path = globals().get("DATABASE") or globals().get("DB_PATH")
+        if db_path and os.path.exists(str(db_path)):
+            _c = tuned_connect_database(str(db_path), timeout=5, busy_timeout=5000, rows=False)
+            _c.close()
+    except Exception:
+        pass
+
+
+_install_sqlite_wal_tuning()
+
+
 @app.after_request
 def _harden_tempmail_v1_api_headers(response):
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
@@ -373,6 +421,10 @@ def _harden_tempmail_v1_api_headers(response):
     proto = str(request.headers.get("X-Forwarded-Proto") or "").strip().lower()
     if request.is_secure or proto == "https":
         response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+
+    # Immutable long-lived cache for content-hash versioned static assets (?v=...)
+    if request.path.startswith("/static/") and request.args.get("v") and response.status_code == 200:
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
 
     if request.path == "/api/external" or request.path.startswith("/api/external/"):
         response.headers.pop("Access-Control-Allow-Origin", None)

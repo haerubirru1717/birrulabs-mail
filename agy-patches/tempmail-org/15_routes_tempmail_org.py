@@ -902,8 +902,8 @@ def _install_birrulabs_favicon():
 
         @app.route("/sw.js", methods=["GET"])
         def birrulabs_service_worker():
-            sw_code = """/* Birrulabs Mail PWA Service Worker — Safe Network-First Strategy */
-const CACHE_NAME = 'birrulabs-mail-pwa-v1';
+            sw_code = """/* Birrulabs Mail PWA Service Worker — Fast Cache-First for Versioned Assets */
+const CACHE_NAME = 'birrulabs-mail-pwa-v2';
 const PRECACHE_ASSETS = ['/favicon.ico?v=birru1', '/pwa-icon-192.png', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -930,15 +930,25 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/share/') || url.pathname === '/' || url.pathname === '/login' || url.pathname === '/logout') {
     return;
   }
-  event.respondWith(
-    fetch(req).then((res) => {
-      if (res && res.ok && (url.pathname.endsWith('.png') || url.pathname.endsWith('.ico') || url.pathname.endsWith('.webmanifest'))) {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
-      }
-      return res;
-    }).catch(() => caches.match(req))
-  );
+  // Cache-first for content-hash versioned /static/*?v=... assets (instant repeat loads!)
+  const isVersionedStatic = url.pathname.startsWith('/static/') && url.searchParams.has('v');
+  const isIconAsset = url.pathname.endsWith('.png') || url.pathname.endsWith('.ico') || url.pathname.endsWith('.webmanifest');
+  if (isVersionedStatic || isIconAsset) {
+    event.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+  event.respondWith(fetch(req).catch(() => caches.match(req)));
 });
 """
             resp = make_response(sw_code)

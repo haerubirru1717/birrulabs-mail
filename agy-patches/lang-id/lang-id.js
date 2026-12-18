@@ -3558,15 +3558,27 @@
       return;
     }
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
-    if (root.nodeType === 1) {
+    var isSingleElem = root.nodeType === 1;
+    if (isSingleElem) {
+      var tag = root.tagName;
+      if (tag === 'svg' || tag === 'SVG' || tag === 'PATH' || tag === 'path' || tag === 'CIRCLE' || tag === 'LINE' || tag === 'RECT' || tag === 'POLYLINE') {
+        return;
+      }
       if (isExcludedElement(root)) {
         // Still allow placeholder/title translation on standalone TEXTAREA (e.g. #globalSearch)
-        if (root.tagName === 'TEXTAREA' && !(root.closest && root.closest(EXCLUDED_CONTAINER_SELECTOR))) {
+        if (tag === 'TEXTAREA' && !(root.closest && root.closest(EXCLUDED_CONTAINER_SELECTOR))) {
           processElementAttributes(root);
         }
         return;
       }
       processElementAttributes(root);
+      // Fast path: leaf elements with no child elements don't need expensive querySelectorAll
+      if (!root.firstElementChild) {
+        if (root.firstChild && root.firstChild.nodeType === 3) {
+          processTextNode(root.firstChild);
+        }
+        return;
+      }
     }
 
     // Translate attributes on descendants
