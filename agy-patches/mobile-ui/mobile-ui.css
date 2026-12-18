@@ -3972,6 +3972,68 @@ html[data-theme="dark"] body.agy-ios-mobile #folderTabs .folder-tab.active {
     0 4px 14px rgba(0, 0, 0, 0.36) !important;
 }
 
+#folderTabs.has-agy-thumb .folder-tab.active,
+body.agy-ios-mobile #folderTabs.has-agy-thumb .folder-tab.active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#folderTabs .agy-folder-thumb {
+  position: absolute !important;
+  top: 3px !important;
+  bottom: 3px !important;
+  left: 0 !important;
+  z-index: 0 !important;
+  border-radius: 999px !important;
+  pointer-events: none !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim-1),
+    0 2px 10px rgba(15, 23, 42, 0.12) !important;
+  transform-origin: center center;
+  will-change: transform, width;
+  transition:
+    transform 320ms var(--ease-spring),
+    width 320ms var(--ease-spring),
+    opacity 180ms var(--ease-out) !important;
+}
+
+#folderTabs .agy-folder-thumb.is-stretching {
+  transform: var(--agy-thumb-tx, translateX(0px)) scaleX(1.045) scaleY(0.96) !important;
+}
+
+html[data-agy-theme="dark"] #folderTabs .agy-folder-thumb,
+html[data-theme="dark"] #folderTabs .agy-folder-thumb {
+  background: rgba(255, 255, 255, 0.19) !important;
+  box-shadow:
+    inset 0 0.5px 0 var(--glass-rim-1),
+    0 4px 14px rgba(0, 0, 0, 0.36) !important;
+}
+
+#folderTabs .agy-folder-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 0.75px;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--glass-rim-1) 0%, var(--glass-rim-2) 50%, var(--glass-rim-3) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+#folderTabs .folder-tab.active,
+body.agy-ios-mobile #folderTabs .folder-tab.active {
+  color: var(--ios-tint) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #folderTabs .agy-folder-thumb {
+    transition: none !important;
+  }
+}
+
 /* Accessibility fallback for #folderTabs */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   #folderTabs,

@@ -4548,3 +4548,90 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();
 })();
+
+/* ==========================================================================
+   Smooth Sliding Liquid Glass Thumb for #folderTabs (Semua/Kotak Masuk/Spam)
+   ========================================================================== */
+(function () {
+  'use strict';
+  let stretchTimer = null;
+
+  function syncFolderThumb(animateStretch) {
+    const container = document.getElementById('folderTabs');
+    if (!container) return;
+    const tabs = container.querySelectorAll('.folder-tab');
+    if (!tabs.length) return;
+
+    let thumb = container.querySelector('.agy-folder-thumb');
+    if (!thumb) {
+      thumb = document.createElement('div');
+      thumb.className = 'agy-folder-thumb';
+      thumb.setAttribute('aria-hidden', 'true');
+      container.insertBefore(thumb, container.firstChild);
+      container.classList.add('has-agy-thumb');
+    }
+
+    const active = container.querySelector('.folder-tab.active') || tabs[0];
+    if (!active || active.offsetWidth === 0) {
+      thumb.style.opacity = '0';
+      return;
+    }
+
+    const nextLeft = active.offsetLeft;
+    const nextWidth = active.offsetWidth;
+    const prevTx = thumb.style.getPropertyValue('--agy-thumb-tx');
+    const nextTx = `translateX(${nextLeft}px)`;
+
+    thumb.style.opacity = '1';
+    thumb.style.width = `${nextWidth}px`;
+    thumb.style.setProperty('--agy-thumb-tx', nextTx);
+    thumb.style.transform = nextTx;
+
+    if (animateStretch && prevTx && prevTx !== nextTx) {
+      thumb.classList.add('is-stretching');
+      clearTimeout(stretchTimer);
+      stretchTimer = setTimeout(() => {
+        thumb.classList.remove('is-stretching');
+      }, 150);
+    }
+  }
+
+  function bindFolderThumb() {
+    const container = document.getElementById('folderTabs');
+    if (!container || container.dataset.agyThumbBound === '1') return;
+    container.dataset.agyThumbBound = '1';
+
+    container.addEventListener('click', (e) => {
+      if (e.target && e.target.closest('.folder-tab')) {
+        requestAnimationFrame(() => syncFolderThumb(true));
+      }
+    });
+
+    new MutationObserver((records) => {
+      const relevant = records.some((r) => !(r.target && r.target.classList && r.target.classList.contains('agy-folder-thumb')));
+      if (!relevant) return;
+      requestAnimationFrame(() => syncFolderThumb(true));
+    }).observe(container, { attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
+
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(() => syncFolderThumb(false)).observe(container);
+    }
+
+    window.addEventListener('resize', () => syncFolderThumb(false), { passive: true });
+    syncFolderThumb(false);
+    setTimeout(() => syncFolderThumb(false), 200);
+  }
+
+  function init() {
+    bindFolderThumb();
+    let tries = 0;
+    const iv = setInterval(() => {
+      bindFolderThumb();
+      syncFolderThumb(false);
+      if (++tries > 12) clearInterval(iv);
+    }, 300);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
