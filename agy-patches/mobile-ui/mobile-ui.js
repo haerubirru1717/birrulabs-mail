@@ -4279,3 +4279,272 @@
     init();
   }
 })();
+
+/* ==========================================================================
+   iOS 26 Liquid Glass Rim Refraction Engine (Chromium Backdrop Mode)
+   Adapted from xenitV1/liquid-glass-skill/assets/refraction.js (Option B)
+   Zero DOM cloning — bends live scrolling content inside capsule bevels.
+   ========================================================================== */
+(function () {
+  'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  let count = 0;
+  let defs = null;
+  const observed = new WeakMap();
+
+  function isChromium() {
+    const brands = navigator.userAgentData && navigator.userAgentData.brands;
+    if (brands && brands.some((b) => /Chromium|Google Chrome|Microsoft Edge/.test(b.brand))) return true;
+    const ua = navigator.userAgent || '';
+    return /Chrome\/\d+/.test(ua) && !/Firefox|FxiOS|EdgiOS|CriOS/.test(ua);
+  }
+
+  function reducedTransparency() {
+    return window.matchMedia('(prefers-reduced-transparency: reduce)').matches ||
+      document.documentElement.hasAttribute('data-rt');
+  }
+
+  function supported() {
+    if (!isChromium()) return false;
+    if (!window.CSS || !CSS.supports('backdrop-filter', 'url(#a)')) return false;
+    return !reducedTransparency();
+  }
+
+  function ensureDefs() {
+    if (defs) return defs;
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
+    svg.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;overflow:hidden;pointer-events:none;z-index:-1';
+    defs = document.createElementNS(SVG_NS, 'defs');
+    svg.appendChild(defs);
+    document.body.appendChild(svg);
+    return defs;
+  }
+
+  function roundedRectField(x, y, hw, hh, r) {
+    const ax = Math.abs(x), ay = Math.abs(y);
+    const qx = ax - (hw - r), qy = ay - (hh - r);
+    const sx = x < 0 ? -1 : 1, sy = y < 0 ? -1 : 1;
+    let dist, nx, ny;
+    if (qx > 0 && qy > 0) {
+      const len = Math.sqrt(qx * qx + qy * qy) || 1;
+      dist = len - r;
+      nx = (qx / len) * sx;
+      ny = (qy / len) * sy;
+    } else if (qx > qy) {
+      dist = qx - r; nx = sx; ny = 0;
+    } else {
+      dist = qy - r; nx = 0; ny = sy;
+    }
+    return { d: dist, nx, ny };
+  }
+
+  function buildMap(w, h, radius, bezel) {
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(w, h);
+    const data = img.data;
+    const hw = w / 2, hh = h / 2;
+    for (let py = 0; py < h; py++) {
+      for (let px = 0; px < w; px++) {
+        const x = px + 0.5 - hw, y = py + 0.5 - hh;
+        const f = roundedRectField(x, y, hw, hh, radius);
+        const inside = -f.d;
+        let vx = 0, vy = 0;
+        if (inside < bezel && inside > -1) {
+          const t = 1 - Math.max(0, inside) / bezel;
+          let m = t * t * (3 - 2 * t);
+          m = Math.pow(m, 1.45);
+          vx = -f.nx * m;
+          vy = -f.ny * m;
+        }
+        const i = (py * w + px) * 4;
+        data[i] = Math.round(128 + Math.max(-1, Math.min(1, vx)) * 127);
+        data[i + 1] = Math.round(128 + Math.max(-1, Math.min(1, vy)) * 127);
+        data[i + 2] = 128;
+        data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return canvas.toDataURL('image/png');
+  }
+
+  function readNum(el, name, fallback) {
+    const v = parseFloat(el.getAttribute(name));
+    return Number.isFinite(v) ? v : fallback;
+  }
+
+  function apply(el) {
+    const rect = el.getBoundingClientRect();
+    const w = Math.round(rect.width), h = Math.round(rect.height);
+    if (w < 16 || h < 16) return;
+
+    const cs = getComputedStyle(el);
+    let radius = parseFloat(cs.borderTopLeftRadius) || 0;
+    radius = Math.min(radius, w / 2, h / 2);
+
+    const strength = Math.max(0, Math.min(2, readNum(el, 'data-refract', 1)));
+    let bezel = readNum(el, 'data-refract-bezel', Math.max(8, Math.min(22, radius * 0.6 || 14)));
+    bezel = Math.min(bezel, Math.min(w, h) * 0.38);
+    const blur = readNum(el, 'data-refract-blur', 2.4);
+    const dispersion = Math.max(0, Math.min(0.18, readNum(el, 'data-refract-dispersion', 0.055)));
+    const scale = Math.round(bezel * 1.35 * strength);
+
+    const key = [w, h, radius, bezel, scale, blur, dispersion].join('|');
+    const state = observed.get(el);
+    if (state && state.key === key) return;
+
+    const id = state ? state.id : 'lg-refract-' + (++count);
+    const old = document.getElementById(id);
+    if (old) old.remove();
+
+    const filter = document.createElementNS(SVG_NS, 'filter');
+    filter.setAttribute('id', id);
+    filter.setAttribute('x', '0');
+    filter.setAttribute('y', '0');
+    filter.setAttribute('width', String(w));
+    filter.setAttribute('height', String(h));
+    filter.setAttribute('filterUnits', 'userSpaceOnUse');
+    filter.setAttribute('color-interpolation-filters', 'sRGB');
+
+    const node = (tag, attrs) => {
+      const n = document.createElementNS(SVG_NS, tag);
+      Object.keys(attrs).forEach((k) => n.setAttribute(k, String(attrs[k])));
+      filter.appendChild(n);
+      return n;
+    };
+
+    node('feImage', {
+      href: buildMap(w, h, radius, bezel),
+      x: 0, y: 0, width: w, height: h,
+      preserveAspectRatio: 'none',
+      result: 'raw',
+    });
+    node('feGaussianBlur', {
+      in: 'raw',
+      stdDeviation: Math.max(1.4, bezel * 0.22).toFixed(1),
+      result: 'map',
+    });
+
+    if (dispersion > 0) {
+      [
+        { c: 'r', s: scale, m: '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0' },
+        { c: 'g', s: scale * (1 - dispersion), m: '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0' },
+        { c: 'b', s: scale * (1 - 2 * dispersion), m: '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0' },
+      ].forEach((ch) => {
+        node('feDisplacementMap', {
+          in: 'SourceGraphic', in2: 'map', scale: ch.s.toFixed(2),
+          xChannelSelector: 'R', yChannelSelector: 'G', result: 'd' + ch.c,
+        });
+        node('feColorMatrix', { in: 'd' + ch.c, type: 'matrix', values: ch.m, result: ch.c });
+      });
+      node('feComposite', { in: 'r', in2: 'g', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0, result: 'rg' });
+      node('feComposite', { in: 'rg', in2: 'b', operator: 'arithmetic', k1: 0, k2: 1, k3: 1, k4: 0 });
+    } else {
+      node('feDisplacementMap', {
+        in: 'SourceGraphic', in2: 'map', scale: String(scale),
+        xChannelSelector: 'R', yChannelSelector: 'G',
+      });
+    }
+
+    ensureDefs().appendChild(filter);
+    const value = `url(#${id}) blur(${blur}px) saturate(185%)`;
+    el.style.setProperty('backdrop-filter', value, 'important');
+    el.style.setProperty('-webkit-backdrop-filter', value, 'important');
+    el.classList.add('is-refracting');
+    const host = el.closest('#agyMobileDock, .agy-glass-chrome');
+    if (host) host.classList.add('is-refracting');
+    observed.set(el, { key, id });
+  }
+
+  function remove(el) {
+    const state = observed.get(el);
+    if (!state) return;
+    const f = document.getElementById(state.id);
+    if (f) f.remove();
+    el.style.removeProperty('backdrop-filter');
+    el.style.removeProperty('-webkit-backdrop-filter');
+    el.classList.remove('is-refracting');
+    const host = el.closest('#agyMobileDock, .agy-glass-chrome');
+    if (host) host.classList.remove('is-refracting');
+    observed.delete(el);
+  }
+
+  const ro = typeof ResizeObserver === 'function'
+    ? new ResizeObserver((entries) => {
+        if (!supported()) return;
+        entries.forEach((e) => apply(e.target));
+      })
+    : null;
+
+  function tagTargets() {
+    document.querySelectorAll('#agyMobileDock > .agy-glass-fx').forEach((el) => {
+      if (!el.hasAttribute('data-refract')) {
+        el.setAttribute('data-refract', '1.35');
+        el.setAttribute('data-refract-bezel', '20');
+        el.setAttribute('data-refract-blur', '2.0');
+        el.setAttribute('data-refract-dispersion', '0.06');
+      }
+    });
+    document.querySelectorAll('.agy-pill-btn, .toast').forEach((el) => {
+      if (!el.hasAttribute('data-refract')) {
+        el.setAttribute('data-refract', '0.9');
+        el.setAttribute('data-refract-bezel', '11');
+        el.setAttribute('data-refract-blur', '2.6');
+        el.setAttribute('data-refract-dispersion', '0.04');
+      }
+    });
+  }
+
+  function refresh() {
+    tagTargets();
+    const els = document.querySelectorAll('[data-refract]');
+    const ok = supported();
+    let any = false;
+    els.forEach((el) => {
+      if (ok) {
+        apply(el);
+        any = true;
+        if (ro) ro.observe(el);
+      } else {
+        remove(el);
+        if (ro) ro.unobserve(el);
+      }
+    });
+    document.documentElement.classList.toggle('refraction-on', any);
+  }
+
+  window.LiquidGlassRefraction = { refresh, supported };
+
+  function start() {
+    refresh();
+    setTimeout(refresh, 350);
+    const mq = window.matchMedia('(prefers-reduced-transparency: reduce)');
+    if (mq.addEventListener) mq.addEventListener('change', refresh);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    let rafPending = false;
+    new MutationObserver(() => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        tagTargets();
+        if (supported()) {
+          document.querySelectorAll('[data-refract]').forEach((el) => {
+            if (!observed.has(el)) {
+              apply(el);
+              if (ro) ro.observe(el);
+            }
+          });
+        }
+      });
+    }).observe(document.body || document.documentElement, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
+})();
