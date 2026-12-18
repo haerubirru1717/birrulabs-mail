@@ -4490,7 +4490,7 @@
         el.setAttribute('data-refract-dispersion', '0.06');
       }
     });
-    document.querySelectorAll('.agy-pill-btn, .toast').forEach((el) => {
+    document.querySelectorAll('.agy-pill-btn, .toast, #folderTabs').forEach((el) => {
       if (!el.hasAttribute('data-refract')) {
         el.setAttribute('data-refract', '0.9');
         el.setAttribute('data-refract-bezel', '11');
